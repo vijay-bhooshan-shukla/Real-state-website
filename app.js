@@ -413,6 +413,8 @@ const path = require("path");
 
 
 const mongoose = require("mongoose");
+const dbConnect = require("./utils/db");
+
 
 const cookieParser = require("cookie-parser");
 const jwt = require("jsonwebtoken");
@@ -461,10 +463,7 @@ const enquiryRoute = require("./routes/enquiry");
 
 
 // ===== MONGOOSE CONNECTION =====
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => console.log("MongoDB Connected"))
-  .catch((err) => console.log("MongoDB Error:", err));
+// Moved to middleware/route-level for serverless compatibility
 
 // ===== VIEW ENGINE & MIDDLEWARES =====
 app.set("view engine", "ejs");
@@ -474,6 +473,17 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));
+
+// ✅ Ensure DB connection for all requests
+app.use(async (req, res, next) => {
+  try {
+    await dbConnect();
+    next();
+  } catch (err) {
+    console.error("DB Connection Middleware Error:", err);
+    res.status(500).send("Database connection error");
+  }
+});
 
 
 app.use("/api", enquiryRoute);
@@ -961,7 +971,11 @@ app.get("/oauth2/callback", async (req, res) => {
 
 
 // ===== SERVER START =====
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-  console.log(`BASE_URL: ${BASE_URL}`);
-});
+if (process.env.NODE_ENV !== "production" || !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+    console.log(`BASE_URL: ${BASE_URL}`);
+  });
+}
+
+module.exports = app;

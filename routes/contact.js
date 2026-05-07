@@ -3,6 +3,7 @@ const express = require("express");
 const router = express.Router();
 
 const ContactRequest = require("../models/ContactRequest");
+const dbConnect = require("../utils/db");
 const { sendContactEmail } = require("../utils/contactEmail");
 const { sendContactSMS, makeContactCall } = require("../utils/twilioContactNotify");
 
@@ -19,6 +20,7 @@ router.get("/", (req, res) => {
 
 // POST /contact
 router.post("/", async (req, res) => {
+  await dbConnect();
   try {
     const data = {
       firstName: (req.body.firstName || "").trim(),
