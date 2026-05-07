@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Get Started</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0f172a;
+      --muted:#6b7280;
+      --line:rgba(15,23,42,.10);
+
+      --brand1:#0b2f23;
+      --brand2:#1f7a5a;
+      --focus:#1f7a5a;
+
+      --cardShadow: 0 18px 50px rgba(2, 6, 23, .10);
+      --radius: 18px;
+
+      --footerBg:#0b2f23;
+      --footerBg2:#0a2a1f;
+      --footerText: rgba(255,255,255,.88);
+      --footerMuted: rgba(255,255,255,.72);
+      --footerLine: rgba(255,255,255,.14);
+      --accent: #19f08a;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    /* ================= NAVBAR ================= */
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .navInner{
+      max-width:1100px;
+      margin:0 auto;
+      padding:12px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      text-decoration:none;
+      color:var(--text);
+      font-weight:900;
+      letter-spacing:-0.02em;
+    }
+    .brandLogo{
+      width:100px; height:100px;
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid rgba(15,23,42,.10);
+      box-shadow: 0 10px 20px rgba(2,6,23,.08);
+      background:#fff;
+      flex:0 0 auto;
+    }
+    .brandLogo img{
+      width:100%; height:100%;
+      object-fit:contain;
+      display:block;
+      padding:6px;
+      background:#fff;
+    }
+
+    .navLinks{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+    .navLinks a{
+      text-decoration:none;
+      color: rgba(15,23,42,.78);
+      font-weight:700;
+      font-size:14px;
+      padding:8px 10px;
+      border-radius:10px;
+      transition:.15s ease;
+    }
+    .navLinks a:hover{
+      color: var(--brand2);
+      background: rgba(31,122,90,.08);
+    }
+
+    /* optional active state */
+    .navLinks a.active{
+      color: var(--brand2);
+      background: rgba(31,122,90,.10);
+    }
+
+    .navCta{
+      text-decoration:none;
+      font-weight:900;
+      font-size:14px;
+      padding:9px 14px;
+      border-radius:12px;
+      color:#fff;
+      background: linear-gradient(90deg, var(--brand1), var(--brand2));
+      box-shadow: 0 10px 22px rgba(2,6,23,.10);
+      transition:.15s ease;
+      white-space:nowrap;
+    }
+    .navCta:hover{ transform: translateY(-1px); filter:brightness(1.03); }
+    .navCta:active{ transform: translateY(0); }
+
+    /* Mobile menu */
+    .hamburger{
+      display:none;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:12px;
+      width:42px; height:42px;
+      cursor:pointer;
+      align-items:center;
+      justify-content:center;
+      transition:.15s ease;
+    }
+    .hamburger:hover{ background: rgba(2,6,23,.03); }
+    .hamburger svg{ width:20px; height:20px; }
+
+    .mobileMenu{
+      display:none;
+      border-top:1px solid var(--line);
+      padding:10px 16px 14px;
+      background: rgba(255,255,255,.96);
+    }
+    .mobileMenu a{
+      display:block;
+      padding:10px 10px;
+      border-radius:10px;
+      text-decoration:none;
+      color: rgba(15,23,42,.82);
+      font-weight:800;
+    }
+    .mobileMenu a:hover{ background: rgba(31,122,90,.08); color: var(--brand2); }
+
+    @media (max-width: 760px){
+      .navLinks{ display:none; }
+      .hamburger{ display:flex; }
+    }
+    .mobileOpen .mobileMenu{ display:block; }
+
+    /* ================= PAGE CENTER ================= */
+    .page{
+      min-height: calc(100vh - 74px);
+      display:grid;
+      place-items:center;
+      padding:26px 16px 42px;
+    }
+
+    .card{
+      width:min(420px, 94vw);
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--cardShadow);
+      padding:26px 22px 20px;
+    }
+
+    .logoWrap{
+      display:flex;
+      justify-content:center;
+      margin-top:2px;
+      margin-bottom:14px;
+    }
+    .logoCircle{
+      width:100px;
+      height:100px;
+      border-radius:999px;
+      background: radial-gradient(circle at 25% 20%, rgba(255,255,255,.55), transparent 55%),
+                  linear-gradient(135deg, var(--brand1), var(--brand2));
+      display:grid;
+      place-items:center;
+      box-shadow: 0 10px 22px rgba(2, 6, 23, .12);
+      overflow:hidden;
+      border:2px solid rgba(15,23,42,.06);
+    }
+    .logoCircle img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+      padding:6px;
+      background:#fff;
+    }
+
+    h1{
+      font-size:24px;
+      margin:0 0 6px;
+      letter-spacing:-0.02em;
+      text-align:left;
+    }
+    .sub{
+      margin:0 0 16px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.4;
+    }
+
+    .divider{
+      height:1px;
+      background:var(--line);
+      margin:16px 0 18px;
+    }
+
+    .labelRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin:10px 0 6px;
+    }
+    label{
+      font-size:12px;
+      font-weight:700;
+      color:#111827;
+    }
+    .link{
+      font-size:12px;
+      font-weight:700;
+      color:#111827;
+      text-decoration:none;
+      opacity:.85;
+    }
+    .link:hover{ text-decoration:underline; opacity:1; }
+
+    .input{
+      width:100%;
+      height:40px;
+      border-radius:10px;
+      border:1px solid rgba(15,23,42,.14);
+      padding:0 12px;
+      font-size:14px;
+      outline:none;
+      transition:.15s ease;
+      background:#fff;
+    }
+    .input:focus{
+      border-color: color-mix(in oklab, var(--focus) 55%, #ffffff);
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--focus) 18%, #ffffff);
+    }
+
+    .btn{
+      width:100%;
+      height:42px;
+      margin-top:18px;
+      border:0;
+      border-radius:12px;
+      color:#fff;
+      font-weight:800;
+      cursor:pointer;
+      background: linear-gradient(90deg, var(--brand1), var(--brand2));
+      box-shadow: 0 10px 20px rgba(2, 6, 23, .12);
+      transition:.12s ease;
+    }
+    .btn:hover{ transform:translateY(-1px); filter:brightness(1.02); }
+    .btn:active{ transform:translateY(0); }
+
+    .bottom{
+      margin-top:14px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12.5px;
+    }
+    .bottom a{
+      color:#111827;
+      font-weight:800;
+      text-decoration:none;
+    }
+    .bottom a:hover{ text-decoration:underline; }
+
+    @media (max-width: 380px){
+      .card{ padding:22px 16px 18px; }
+      h1{ font-size:22px; }
+      .logoCircle{ width:50px; height:50px; }
+    }
+
+    /* ================= FOOTER ================= */
+    .footer{
+      margin-top:10px;
+      background: linear-gradient(180deg, var(--footerBg), var(--footerBg2));
+      color: var(--footerText);
+      border-top: 1px solid rgba(0,0,0,.06);
+    }
+
+    .footerInner{
+      max-width:1100px;
+      margin:0 auto;
+      padding:38px 16px 18px;
+      display:grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap:26px;
+    }
+
+    .fTitle{
+      margin:0 0 14px;
+      font-size:22px;
+      letter-spacing:-0.02em;
+      color:#fff;
+    }
+
+    .fList{
+      list-style:none;
+      padding:0;
+      margin:0;
+      display:grid;
+      gap:10px;
+    }
+
+    .fItem{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      color: var(--footerMuted);
+      font-size:14px;
+      line-height:1.4;
+    }
+    .fItem a{
+      color: var(--footerMuted);
+      text-decoration:none;
+    }
+    .fItem a:hover{ color:#fff; text-decoration:underline; }
+
+    .fLink{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color: var(--footerMuted);
+      text-decoration:none;
+      font-size:14px;
+      font-weight:700;
+      padding:6px 0;
+      width:fit-content;
+      transition:.15s ease;
+    }
+    .fLink:hover{ color:#fff; transform: translateX(2px); }
+
+    .icon{
+      width:18px;
+      height:18px;
+      flex: 0 0 auto;
+      opacity:.95;
+    }
+
+    .socialRow{
+      margin-top:12px;
+      display:flex;
+      gap:10px;
+    }
+    .socialBtn{
+      width:40px; height:40px;
+      border-radius:999px;
+      border:1px solid var(--footerLine);
+      background: rgba(255,255,255,.06);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      transition:.15s ease;
+      text-decoration:none;
+    }
+    .socialBtn:hover{
+      background: rgba(25,240,138,.16);
+      border-color: rgba(25,240,138,.40);
+      transform: translateY(-1px);
+    }
+
+    .footerBottom{
+      border-top:1px solid var(--footerLine);
+      padding:14px 16px;
+      text-align:center;
+      color: rgba(255,255,255,.82);
+      font-size:13px;
+    }
+    .footerBottom a{
+      color:#fff;
+      font-weight:900;
+      text-decoration:underline;
+      text-decoration-color: rgba(255,255,255,.35);
+    }
+
+    @media (max-width: 860px){
+      .footerInner{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px){
+      .footerInner{ grid-template-columns: 1fr; }
+      .fTitle{ font-size:20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR (All routes added) ================= -->
+  <header class="nav" id="nav">
+    <div class="navInner">
+      <a class="brand" href="/">
+        <span class="brandLogo">
+          <!-- ✅ Use your project logo -->
+          <img src="/images/logo2.png" alt="Modern Property Logo">
+        </span>
+        <span>Modern Property</span>
+      </a>
+
+      <nav class="navLinks" aria-label="Primary">
+        <a href="/about">About</a>
+        <a href="/services">Services</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/contact">Contact</a>
+        <a href="/login" class="active">Login</a>
+        <a class="navCta" href="/register">Register</a>
+      </nav>
+
+      <button class="hamburger" type="button" aria-label="Open menu" onclick="toggleMenu()">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="rgba(15,23,42,.85)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile dropdown (same routes) -->
+    <div class="mobileMenu" aria-label="Mobile menu">
+      <a href="/about">About</a>
+      <a href="/services">Services</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/contact">Contact</a>
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    </div>
+  </header>
+
+  <!-- ================= PAGE ================= -->
+  <main class="page">
+    <section class="card" aria-label="Get started">
+      <div class="logoWrap">
+        <div class="logoCircle" title="Modern Properties">
+          <!-- ✅ use your logo here too -->
+          <img src="/images/logo2.png" alt="Logo" />
+        </div>
+      </div>
+
+      <h1>Get Started</h1>
+      <p class="sub">Welcome to Modern Property- Gardening and Property Cleaning</p>
+
+      <div class="divider"></div>
+
+      <!-- NOTE: This is UI sample. If this page is your REGISTER page,
+           change action to /register and add required fields.
+           If it's LOGIN page, change title and action to /login. -->
+      <form action="/login" method="POST">
+        <div class="labelRow">
+          <label for="email">Email</label>
+        </div>
+        <input id="email" name="email" class="input" type="email" placeholder="enter your email" required />
+
+        <div class="labelRow">
+          <label for="password">Password</label>
+          <a class="link" href="/forgot-password">Forgot?</a>
+        </div>
+        <input id="password" name="password" class="input" type="password" placeholder="enter your password" required />
+
+        <button class="btn" type="submit">Login</button>
+
+        <div class="bottom">
+          Don't have an account? <a href="/register">Sign UP</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER (All routes + real info) ================= -->
+  <footer class="footer">
+    <div class="footerInner">
+      <!-- Our Office -->
+      <div>
+        <h3 class="fTitle">Our Office</h3>
+        <ul class="fList">
+          <li class="fItem">
+            <svg class="icon" viewBox="0 0 24 24" fill="none">
+              <path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11Z" stroke="white" stroke-opacity=".9" stroke-width="1.8"/>
+              <path d="M12 11.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z" stroke="white" stroke-opacity=".9" stroke-width="1.8"/>
+            </svg>
+            57 Coorie Cres,<br/>Rosanna 3084
+          </li>
+          <li class="fItem">
+            <svg class="icon" viewBox="0 0 24 24" fill="none">
+              <path d="M6.6 3.9 9 3.3c.7-.2 1.4.1 1.8.7l1.1 1.8c.4.6.3 1.4-.2 2l-1 1c1.2 2.3 3.1 4.2 5.4 5.4l1-1c.6-.5 1.4-.6 2-.2l1.8 1.1c.6.4.9 1.1.7 1.8l-.6 2.4c-.2.8-.9 1.4-1.7 1.4C10.2 21 3 13.8 3 5.6c0-.8.6-1.5 1.4-1.7Z"
+                    stroke="white" stroke-opacity=".9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <a href="tel:+61422552002">+61 422 552 002</a>
+          </li>
+          <li class="fItem">
+            <svg class="icon" viewBox="0 0 24 24" fill="none">
+              <path d="M4 7.5A3.5 3.5 0 0 1 7.5 4h9A3.5 3.5 0 0 1 20 7.5v9A3.5 3.5 0 0 1 16.5 20h-9A3.5 3.5 0 0 1 4 16.5v-9Z" stroke="white" stroke-opacity=".9" stroke-width="1.8"/>
+              <path d="m6.5 8 5.1 4a1 1 0 0 0 1.3 0l5.1-4" stroke="white" stroke-opacity=".9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <a href="mailto:modern.properties15@gmail.com">modern.properties15@gmail.com</a>
+          </li>
+        </ul>
+
+        <div class="socialRow">
+          <!-- ✅ Instagram real link -->
+          <a class="socialBtn"
+             href="https://www.instagram.com/modern.properties15/"
+             target="_blank"
+             aria-label="Instagram">
+            <svg class="icon" viewBox="0 0 24 24" fill="none">
+              <path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z" stroke="white" stroke-opacity=".9" stroke-width="1.8"/>
+              <path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="white" stroke-opacity=".9" stroke-width="1.8"/>
+              <path d="M17.5 6.5h.01" stroke="white" stroke-opacity=".9" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h3 class="fTitle">Services</h3>
+        <a class="fLink" href="/services">› Landscaping</a>
+        <a class="fLink" href="/services">› Pruning plants</a>
+        <a class="fLink" href="/services">› Garden Maintenance</a>
+        <a class="fLink" href="/services">› Green Technology</a>
+        <a class="fLink" href="/services">› Eco-Friendly Solutions</a>
+      </div>
+
+      <!-- Our Links -->
+      <div>
+        <h3 class="fTitle">Our Links</h3>
+        <a class="fLink" href="/about">› About Us</a>
+        <a class="fLink" href="/services">› Services</a>
+        <a class="fLink" href="/pricing">› Pricing</a>
+        <a class="fLink" href="/contact">› Contact Us</a>
+        <a class="fLink" href="/register">› Register</a>
+        <a class="fLink" href="/login">› Login</a>
+      </div>
+    </div>
+
+    <div class="footerBottom">
+      Copyright © <a href="/">Modern Property</a> All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      document.body.classList.toggle("mobileOpen");
+    }
+  </script>
+
+</body>
+</html>
+

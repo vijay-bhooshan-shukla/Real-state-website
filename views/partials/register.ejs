@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Modern Property | Register</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ✅ keep your existing libs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="img/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link href="lib/animate/animate.min.css" rel="stylesheet">
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+  <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+
+  <!-- ✅ UI CSS (Navbar exactly like your screenshot: logo big circle + Login/Register pills) -->
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0f172a;
+      --muted:#6b7280;
+      --line:rgba(15,23,42,.10);
+
+      --brand1:#0b2f23;
+      --brand2:#1f7a5a;
+      --focus:#1f7a5a;
+
+      --cardShadow: 0 18px 50px rgba(2, 6, 23, .10);
+      --radius: 18px;
+
+      --footerBg:#0b2f23;
+      --footerBg2:#0a2a1f;
+      --footerText: rgba(255,255,255,.88);
+      --footerMuted: rgba(255,255,255,.72);
+      --footerLine: rgba(255,255,255,.14);
+
+      --pillLight:#eaf3ee;
+      --pillDark: linear-gradient(90deg, var(--brand1), var(--brand2));
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    /* ================= NAVBAR ================= */
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:#ffffff;
+      border-bottom:1px solid var(--line);
+    }
+    .navInner{
+      max-width:1200px;
+      margin:0 auto;
+      padding:18px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      text-decoration:none;
+      color:var(--text);
+      font-weight:900;
+      letter-spacing:-0.02em;
+      min-width: 260px; /* helps keep spacing like screenshot */
+    }
+
+    /* big circle logo like screenshot */
+    .brandLogo{
+      width:86px;
+      height:86px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid rgba(15,23,42,.10);
+      box-shadow: 0 14px 28px rgba(2,6,23,.10);
+      overflow:hidden;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+    }
+    .brandLogo img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+      padding:8px;           /* logo visible + not cropped */
+      background:#fff;
+    }
+
+    .navCenter{
+      display:flex;
+      align-items:center;
+      gap:28px;
+      justify-content:center;
+      flex:1;
+    }
+    .navCenter a{
+      text-decoration:none;
+      color: rgba(15,23,42,.78);
+      font-weight:800;
+      font-size:14px;
+      padding:8px 10px;
+      border-radius:10px;
+      transition:.15s ease;
+    }
+    .navCenter a:hover{
+      color: var(--brand2);
+      background: rgba(31,122,90,.08);
+    }
+
+    /* right side buttons (Login/Register) like screenshot */
+    .navRight{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      justify-content:flex-end;
+      min-width: 240px;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      height:36px;
+      padding:0 14px;
+      border-radius:12px;
+      font-weight:900;
+      font-size:13px;
+      text-decoration:none;
+      transition:.15s ease;
+      white-space:nowrap;
+    }
+    .pillLogin{
+      background: var(--pillLight);
+      color: var(--brand2);
+    }
+    .pillLogin:hover{ filter:brightness(0.98); transform: translateY(-1px); }
+
+    .pillRegister{
+      background: var(--pillDark);
+      color:#fff;
+      box-shadow: 0 10px 18px rgba(2,6,23,.12);
+    }
+    .pillRegister:hover{ filter:brightness(1.02); transform: translateY(-1px); }
+
+    .pillActive{
+      outline: 3px solid rgba(31,122,90,.12);
+    }
+
+    /* Mobile menu */
+    .hamburger{
+      display:none;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:12px;
+      width:44px; height:44px;
+      cursor:pointer;
+      align-items:center;
+      justify-content:center;
+      transition:.15s ease;
+    }
+    .hamburger:hover{ background: rgba(2,6,23,.03); }
+    .hamburger svg{ width:20px; height:20px; }
+
+    .mobileMenu{
+      display:none;
+      border-top:1px solid var(--line);
+      padding:10px 16px 16px;
+      background:#fff;
+    }
+    .mobileMenu a{
+      display:block;
+      padding:10px 10px;
+      border-radius:10px;
+      text-decoration:none;
+      color: rgba(15,23,42,.82);
+      font-weight:900;
+    }
+    .mobileMenu a:hover{ background: rgba(31,122,90,.08); color: var(--brand2); }
+
+    @media (max-width: 980px){
+      .navCenter{ display:none; }
+      .hamburger{ display:flex; }
+      .brand{ min-width: unset; }
+      .navRight{ min-width: unset; }
+    }
+    .mobileOpen .mobileMenu{ display:block; }
+
+    /* ================= PAGE (ONLY FORM) ================= */
+    .page{
+      min-height: calc(100vh - 120px);
+      display:grid;
+      place-items:center;
+      padding:34px 16px 52px;
+    }
+
+    .formCard{
+      width:min(440px, 94vw);
+      border-radius: 22px;
+      border:1px solid var(--line);
+      box-shadow: 0 12px 26px rgba(2,6,23,.08);
+      padding:26px 24px 22px;
+      background:#fff;
+    }
+
+    .logoWrap{
+      display:flex;
+      justify-content:center;
+      margin: 2px 0 12px;
+    }
+    .logoCircle{
+      width:72px;
+      height:72px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid rgba(15,23,42,.12);
+      box-shadow: 0 10px 22px rgba(2, 6, 23, .10);
+      overflow:hidden;
+      display:grid;
+      place-items:center;
+    }
+    .logoCircle img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+      padding:4px;
+      background:#fff;
+    }
+
+    .formCard h5{
+      text-align:center;
+      margin: 0 0 14px;
+      font-weight:900;
+      letter-spacing:-0.02em;
+      color:#123726;
+      font-size:22px;
+    }
+    .subText{
+      text-align:center;
+      margin: 0 0 18px;
+      font-size:13px;
+      color: var(--muted);
+    }
+
+    .form-label{
+      font-weight:800;
+      font-size:12px;
+      color:#111827;
+      margin-bottom:6px;
+    }
+    .form-control{
+      border-radius:12px;
+      border:1px solid rgba(15,23,42,.14);
+      padding:11px 12px;
+      font-size:14px;
+      background:#fff;
+      box-shadow:none;
+    }
+    .form-control:focus{
+      border-color: color-mix(in oklab, var(--focus) 55%, #ffffff);
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--focus) 18%, #ffffff);
+    }
+
+    .primaryBtn{
+      width:100%;
+      border:0;
+      border-radius: 12px;
+      height:44px;
+      margin-top: 12px;
+      color:#fff;
+      font-weight:900;
+      background: linear-gradient(90deg, var(--brand1), var(--brand2));
+      box-shadow: 0 12px 24px rgba(2,6,23,.12);
+      transition:.12s ease;
+    }
+    .primaryBtn:hover{ transform: translateY(-1px); filter:brightness(1.02); }
+    .primaryBtn:active{ transform: translateY(0); }
+
+    .linkSmall{
+      color: var(--brand2);
+      font-weight:900;
+      font-size:13px;
+      text-decoration:none;
+    }
+    .linkSmall:hover{ text-decoration:underline; }
+
+    /* ================= FOOTER ================= */
+    .footerModern{
+      margin-top:10px;
+      background: linear-gradient(180deg, var(--footerBg), var(--footerBg2));
+      color: var(--footerText);
+      border-top: 1px solid rgba(0,0,0,.06);
+    }
+    .footerInner{
+      max-width:1100px;
+      margin:0 auto;
+      padding:38px 16px 18px;
+      display:grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap:26px;
+    }
+    .fTitle{
+      margin:0 0 14px;
+      font-size:22px;
+      letter-spacing:-0.02em;
+      color:#fff;
+      font-weight:900;
+    }
+    .fList{
+      list-style:none;
+      padding:0;
+      margin:0;
+      display:grid;
+      gap:10px;
+    }
+    .fItem{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      color: var(--footerMuted);
+      font-size:14px;
+      line-height:1.4;
+    }
+    .fItem a{
+      color: var(--footerMuted);
+      text-decoration:none;
+    }
+    .fItem a:hover{ color:#fff; text-decoration:underline; }
+
+    .fLink{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color: var(--footerMuted);
+      text-decoration:none;
+      font-size:14px;
+      font-weight:800;
+      padding:6px 0;
+      width:fit-content;
+      transition:.15s ease;
+    }
+    .fLink:hover{ color:#fff; transform: translateX(2px); }
+
+    .socialRow{
+      margin-top:12px;
+      display:flex;
+      gap:10px;
+    }
+    .socialBtn{
+      width:40px; height:40px;
+      border-radius:999px;
+      border:1px solid var(--footerLine);
+      background: rgba(255,255,255,.06);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      transition:.15s ease;
+      text-decoration:none;
+      color:#fff;
+    }
+    .socialBtn:hover{
+      background: rgba(25,240,138,.16);
+      border-color: rgba(25,240,138,.40);
+      transform: translateY(-1px);
+    }
+
+    .footerBottom{
+      border-top:1px solid var(--footerLine);
+      padding:14px 16px;
+      text-align:center;
+      color: rgba(255,255,255,.82);
+      font-size:13px;
+    }
+    .footerBottom a{
+      color:#fff;
+      font-weight:900;
+      text-decoration:underline;
+      text-decoration-color: rgba(255,255,255,.35);
+    }
+
+    @media (max-width: 860px){
+      .footerInner{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px){
+      .footerInner{ grid-template-columns: 1fr; }
+      .fTitle{ font-size:20px; }
+      .brandLogo{ width:74px; height:74px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ Navbar (matching screenshot layout) -->
+  <header class="nav" id="nav">
+    <div class="navInner">
+      <a class="brand" href="/">
+        <span class="brandLogo">
+          <img src="/images/logo2.png" alt="Modern Property Logo">
+        </span>
+        <span>Modern Property</span>
+      </a>
+
+      <!-- center links -->
+      <nav class="navCenter" aria-label="Primary">
+        <a href="/about">About</a>
+        <a href="/services">Services</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/contact">Contact</a>
+      </nav>
+
+      <!-- right buttons -->
+      <div class="navRight">
+    
+        <button class="hamburger" type="button" aria-label="Open menu" onclick="toggleMenu()">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="rgba(15,23,42,.85)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- mobile dropdown -->
+    <div class="mobileMenu" aria-label="Mobile menu">
+      <a href="/about">About</a>
+      <a href="/services">Services</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/contact">Contact</a>
+    
+    </div>
+  </header>
+
+  <!-- ✅ ONLY FORM (backend logic unchanged) -->
+  <main class="page">
+    <section class="formCard" aria-label="Register">
+
+      <div class="logoWrap">
+        <div class="logoCircle" title="Modern Property">
+          <img src="/images/logo2.png" alt="Modern Property Logo">
+        </div>
+      </div>
+
+      <h5>Register Here!</h5>
+      <p class="subText">Create your account to continue</p>
+
+      <% if (errors && errors.length > 0) { %>
+        <div class="alert alert-danger py-2">
+          <ul class="mb-0">
+            <% errors.forEach(function(err){ %>
+              <li><%= err %></li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <form action="/register" method="POST">
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input
+            type="text"
+            name="username"
+            placeholder="enter your name"
+            class="form-control"
+            value="<%= old && old.username ? old.username : '' %>"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Enter Email</label>
+          <input
+            type="email"
+            name="email"
+            placeholder="enter your email"
+            class="form-control"
+            value="<%= old && old.email ? old.email : '' %>"
+          />
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">Enter Password</label>
+          <input
+            type="password"
+            name="password"
+            placeholder="enter your password"
+            class="form-control"
+          />
+        </div>
+
+        <button type="submit" class="primaryBtn">Register</button>
+
+        <div class="text-center mt-3">
+          <span>Already Registered?</span>
+          <a href="/login" class="linkSmall ms-1">Sign In</a>
+        </div>
+      </form>
+
+    </section>
+  </main>
+
+  <!-- ✅ Footer -->
+  <footer class="footerModern">
+    <div class="footerInner">
+      <div>
+        <h3 class="fTitle">Our Office</h3>
+        <ul class="fList">
+          <li class="fItem">
+            <i class="fa fa-map-marker-alt" style="margin-top:2px;"></i>
+            57 Coorie Cres,<br>Rosanna 3084
+          </li>
+          <li class="fItem">
+            <i class="fa fa-phone-alt"></i>
+            <a href="tel:+61422552002">+61 422 552 002</a>
+          </li>
+          <li class="fItem">
+            <i class="fa fa-envelope"></i>
+            <a href="mailto:modern.properties15@gmail.com">modern.properties15@gmail.com</a>
+          </li>
+        </ul>
+
+        <div class="socialRow">
+          <a class="socialBtn"
+             href="https://www.instagram.com/modern.properties15/"
+             target="_blank"
+             aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="fTitle">Services</h3>
+        <a class="fLink" href="/services">› Landscaping</a>
+        <a class="fLink" href="/services">› Pruning plants</a>
+        <a class="fLink" href="/services">› Garden Maintenance</a>
+        <a class="fLink" href="/services">› Green Technology</a>
+        <a class="fLink" href="/services">› Eco-Friendly Solutions</a>
+      </div>
+
+      <div>
+        <h3 class="fTitle">Our Links</h3>
+        <a class="fLink" href="/about">› About Us</a>
+        <a class="fLink" href="/services">› Services</a>
+        <a class="fLink" href="/pricing">› Pricing</a>
+        <a class="fLink" href="/contact">› Contact Us</a>
+        <a class="fLink" href="/register">› Register</a>
+        <a class="fLink" href="/login">› Login</a>
+      </div>
+    </div>
+
+    <div class="footerBottom">
+      Copyright &copy; <a href="/">Modern Property</a> All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Back to Top (kept) -->
+  <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top">
+    <i class="bi bi-arrow-up"></i>
+  </a>
+
+  <!-- ✅ Keep scripts -->
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="lib/wow/wow.min.js"></script>
+  <script src="lib/easing/easing.min.js"></script>
+  <script src="lib/waypoints/waypoints.min.js"></script>
+  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+  <script src="lib/counterup/counterup.min.js"></script>
+  <script src="lib/parallax/parallax.min.js"></script>
+  <script src="lib/isotope/isotope.pkgd.min.js"></script>
+  <script src="lib/lightbox/js/lightbox.min.js"></script>
+
+  <script src="js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    function toggleMenu(){
+      document.body.classList.toggle("mobileOpen");
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Modern Property</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="" name="keywords">
+  <meta content="" name="description">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/img/logo.png">
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Icon Font Stylesheet -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Libraries Stylesheet -->
+  <link href="/lib/animate/animate.min.css" rel="stylesheet">
+  <link href="/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+  <link href="/lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+  <!-- Customized Bootstrap Stylesheet -->
+  <link href="/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Template Stylesheet -->
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+
+<body style="overflow-x:hidden;">
+
+
+
+
+
+
+
+
+<a href="https://api.whatsapp.com/send?phone=+61422552002&text=Hello" target="_blank" class="position-fixed bottom-0 start-0 m-4 rounded-circle bg-success d-flex align-items-center
+ justify-content-center shadow" style="width:60px;height:60px; z-index:1050; font-size:32px; color:#fff;"> <i class="fab fa-whatsapp"></i> </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ✅ Auto Loop Bubble (TOP of icon) -->
+<div
+  id="mpChatBubble"
+  style="
+    position:fixed;
+    right:22px;
+    bottom:92px;
+    z-index:99998;
+    width:min(340px, calc(100vw - 44px));
+    background:#ffffff;
+    border:1px solid rgba(15,23,42,.12);
+    border-radius:12px;
+    padding:14px 38px 14px 14px;
+    box-shadow:0 18px 38px rgba(2,6,23,.18);
+    font-size:14px;
+    line-height:1.4;
+    color:#0f172a;
+    transition:opacity .4s ease, transform .4s ease;
+  "
+>
+  <!-- Close -->
+  <span
+    onclick="mpHideBubble()"
+    style="
+      position:absolute;
+      top:6px;
+      right:8px;
+      width:26px;
+      height:26px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      font-size:18px;
+      color:#334155;
+      border-radius:50%;
+      line-height:1;
+    "
+  >&times;</span>
+
+  <span id="mpChatBubbleText">
+    Hey! Need help? Ask me anything!
+  </span>
+</div>
+
+<!-- Arrow -->
+<div
+  id="mpChatArrow"
+  style="
+    position:fixed;
+    right:44px;
+    bottom:80px;
+    width:14px;
+    height:14px;
+    background:#ffffff;
+    border-right:1px solid rgba(15,23,42,.12);
+    border-bottom:1px solid rgba(15,23,42,.12);
+    transform: rotate(45deg);
+    z-index:99998;
+  "
+></div>
+
+<script>
+  // 🔁 Messages loop
+  const mpMessages = [
+   "👋 Hey! Need help? Ask me anything!",
+    "👏 We’re online — chat with us now",
+    "💬 Need a quick quote? I can help",
+    "✨ Have questions? Let’s talk"
+  ];
+
+  let mpIndex = 0;
+  const bubble = document.getElementById("mpChatBubble");
+  const textEl = document.getElementById("mpChatBubbleText");
+  const arrow = document.getElementById("mpChatArrow");
+
+  function rotateBubbleText() {
+    bubble.style.opacity = "0";
+    bubble.style.transform = "translateY(6px)";
+
+    setTimeout(() => {
+      mpIndex = (mpIndex + 1) % mpMessages.length;
+      textEl.innerText = mpMessages[mpIndex];
+      bubble.style.opacity = "1";
+      bubble.style.transform = "translateY(0)";
+    }, 400);
+  }
+
+  // start looping
+  const mpBubbleTimer = setInterval(rotateBubbleText, 3500);
+
+  // close bubble
+  function mpHideBubble(){
+    bubble.style.display = "none";
+    arrow.style.display = "none";
+    clearInterval(mpBubbleTimer);
+  }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<button id="mpChatBtn" aria-label="Open chat" type="button" style="
+  position:fixed; right:22px; bottom:22px; z-index:99999;
+  width:60px; height:60px; border-radius:999px;
+  border:none; cursor:pointer; background:#16a34a;
+  box-shadow:0 14px 30px rgba(0,0,0,.25);
+  display:flex; align-items:center; justify-content:center;
+">
+
+
+
+
+
+
+
+<span style="
+  width:44px;
+  height:44px;
+  background:#16a34a;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);
+">
+  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none">
+    <!-- chat bubble -->
+    <path d="M20 4H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3.7L12 21l4.3-4H20a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z"
+          fill="#fff"/>
+    <!-- sparkle/star (bottom-right) -->
+    <path d="M18.6 13.2l.55 1.55 1.55.55-1.55.55-.55 1.55-.55-1.55-1.55-.55 1.55-.55.55-1.55Z"
+          fill="#16a34a"/>
+  </svg>
+</span>
+
+
+
+
+
+
+
+
+
+
+</button>
+
+<div id="mpChatBox" style="
+  position:fixed; right:22px; bottom:92px; z-index:99999;
+  width:370px; height:560px; border-radius:20px; overflow:hidden;
+  background:#fff; box-shadow:0 22px 55px rgba(0,0,0,.35);
+  display:none; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  border:1px solid rgba(0,0,0,.08);
+">
+  <!-- Header -->
+  <div style="
+    padding:14px 14px;
+    background:linear-gradient(135deg,#16a34a,#22c55e);
+    color:#fff; display:flex; align-items:center; justify-content:space-between;
+  ">
+    <div style="display:flex;gap:10px;align-items:center;">
+      <div style="
+        width:36px;height:36px;border-radius:12px;
+        background:rgba(255,255,255,.18);
+        display:flex;align-items:center;justify-content:center;
+        font-size:18px;
+      ">🏡</div>
+      <div>
+        <div style="font-weight:800; font-size:14px; line-height:1;">Modern Property</div>
+        <div style="font-size:12px; opacity:.9; margin-top:2px;">AI Assistant • Melbourne</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button id="mpChatMin" title="Minimize" type="button" style="
+        border:none;background:rgba(255,255,255,.18);color:#fff;
+        width:34px;height:34px;border-radius:12px;cursor:pointer;font-size:16px;
+      ">–</button>
+      <button id="mpChatClose" title="Close" type="button" style="
+        border:none;background:rgba(255,255,255,.18);color:#fff;
+        width:34px;height:34px;border-radius:12px;cursor:pointer;font-size:18px;
+      ">×</button>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div id="mpChatMsgs" style="
+    height: 100%;
+    overflow:auto; padding:14px;
+    background:linear-gradient(180deg,#f6f7f9,#ffffff);
+  ">
+    <div style="
+      max-width:86%; background:#fff; border-radius:16px; padding:12px 12px;
+      box-shadow:0 8px 18px rgba(0,0,0,.08); margin-bottom:10px;
+    ">
+      <div style="font-weight:800; font-size:13px; margin-bottom:6px; color:#111;">Bot</div>
+      Hi! 👋 Ask me anything about cleaning, gardening, bookings, or service areas.
+    </div>
+  </div>
+
+  <!-- Quick Buttons -->
+  <div id="mpQuickWrap" style="
+    padding:10px 12px; display:flex; flex-wrap:wrap; gap:10px;
+    background:#fff; border-top:1px solid #eee;
+  ">
+    <button class="mpQ" type="button">How much do your services cost?</button>
+    <button class="mpQ" type="button">How can I make a booking?</button>
+    <button class="mpQ" type="button">Do you provide services in my area?</button>
+    <button class="mpQ" type="button">Can I get a discount?</button>
+  </div>
+
+  <!-- Input -->
+  <div id="mpInputWrap" style="
+    display:flex; gap:10px; padding:12px; background:#fff;
+    border-top:1px solid #eee;
+  ">
+    <input id="mpChatInput" placeholder="Message..." style="
+      flex:1; border:1px solid #ddd; border-radius:999px;
+      padding:11px 14px; outline:none; font-size:14px;
+    "/>
+    <button id="mpChatSend" type="button" style="
+      border:none; background:#16a34a; color:#fff;
+      border-radius:999px; padding:11px 16px;
+      cursor:pointer; font-weight:800;
+    ">
+
+
+
+
+
+
+
+
+
+
+
+ <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+       style="display:block;">
+    <path d="M22 2L11 13" />
+    <path d="M22 2L15 22l-4-9-9-4 20-7z" />
+  </svg>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</button>
+  </div>
+</div>
+
+<style>
+  .mpQ{
+    border:1px solid #e5e7eb;
+    background:#fff;
+    border-radius:999px;
+    padding:8px 12px;
+    cursor:pointer;
+    font-size:13px;
+    transition: all .15s ease;
+  }
+  .mpQ:hover{ background:#f3f4f6; transform: translateY(-1px); }
+
+  /* ✅ Mobile: not stuck on top, full usable height */
+  @media (max-width: 480px){
+    #mpChatBox{
+      width: calc(100vw - 28px) !important;
+      right: 14px !important;
+      bottom: 86px !important;
+      height: calc(100vh - 140px) !important; /* prevents top cut */
+      max-height: 680px !important;
+      border-radius: 18px !important;
+    }
+    #mpChatBtn{
+      right: 14px !important;
+      bottom: 14px !important;
+    }
+  }
+</style>
+
+<script>
+  (function(){
+    const btn = document.getElementById("mpChatBtn");
+    const box = document.getElementById("mpChatBox");
+    const closeBtn = document.getElementById("mpChatClose");
+    const minBtn = document.getElementById("mpChatMin");
+    const msgs = document.getElementById("mpChatMsgs");
+    const input = document.getElementById("mpChatInput");
+    const send = document.getElementById("mpChatSend");
+    const quickWrap = document.getElementById("mpQuickWrap");
+    const inputWrap = document.getElementById("mpInputWrap");
+
+    // ✅ Fix layout: messages height adjusts automatically (no blank / no sticking)
+    function resizeChat(){
+      const totalH = box.getBoundingClientRect().height;
+      const headerH = box.firstElementChild.getBoundingClientRect().height; // header
+      const quickH = quickWrap.getBoundingClientRect().height;
+      const inputH = inputWrap.getBoundingClientRect().height;
+      const newH = Math.max(140, totalH - headerH - quickH - inputH);
+      msgs.style.height = newH + "px";
+    }
+
+    function addMsg(text, who="bot"){
+      const wrap = document.createElement("div");
+      wrap.style.maxWidth = "86%";
+      wrap.style.marginBottom = "10px";
+      wrap.style.padding = "12px 12px";
+      wrap.style.borderRadius = "16px";
+      wrap.style.boxShadow = "0 8px 18px rgba(0,0,0,.08)";
+      wrap.style.background = who === "user" ? "#16a34a" : "#fff";
+      wrap.style.color = who === "user" ? "#fff" : "#111";
+      wrap.style.marginLeft = who === "user" ? "auto" : "0";
+      wrap.innerHTML = `<div style="font-weight:800;font-size:13px;margin-bottom:6px;">${who === "user" ? "You" : "Bot"}</div>${text}`;
+      msgs.appendChild(wrap);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    async function askAI(message){
+      const r = await fetch("/api/chat", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ message })
+      });
+      const data = await r.json();
+      return data.reply || "Sorry, no response.";
+    }
+
+    async function botReply(userText){
+      const typing = document.createElement("div");
+      typing.style.maxWidth = "86%";
+      typing.style.marginBottom = "10px";
+      typing.style.padding = "12px 12px";
+      typing.style.borderRadius = "16px";
+      typing.style.background = "#fff";
+      typing.style.boxShadow = "0 8px 18px rgba(0,0,0,.08)";
+      typing.innerHTML = `<div style="font-weight:800;font-size:13px;margin-bottom:6px;">Bot</div>Typing...`;
+      msgs.appendChild(typing);
+      msgs.scrollTop = msgs.scrollHeight;
+
+      try{
+        const reply = await askAI(userText);
+        typing.remove();
+        addMsg(reply, "bot");
+      }catch(e){
+        typing.remove();
+        addMsg("Sorry, AI is not available right now. Please try again.", "bot");
+      }
+    }
+
+    function toggleChat(){
+      const open = box.style.display !== "block";
+      box.style.display = open ? "block" : "none";
+      if(open){
+        setTimeout(()=>{ resizeChat(); input.focus(); }, 80);
+      }
+    }
+
+    btn.addEventListener("click", toggleChat);
+    closeBtn.addEventListener("click", ()=> box.style.display="none");
+    minBtn.addEventListener("click", ()=> box.style.display="none");
+
+    // Quick buttons
+    document.querySelectorAll(".mpQ").forEach(b=>{
+      b.addEventListener("click", async ()=>{
+        const q = b.textContent.trim();
+        addMsg(q, "user");
+        await botReply(q);
+      });
+    });
+
+    async function sendMsg(){
+      const t = (input.value || "").trim();
+      if(!t) return;
+      addMsg(t, "user");
+      input.value = "";
+      await botReply(t);
+    }
+
+    // ✅ Prevent form submit / reload issues
+    send.addEventListener("click", (e)=>{ e.preventDefault(); sendMsg(); });
+    input.addEventListener("keydown", (e)=>{
+      if(e.key === "Enter"){ e.preventDefault(); sendMsg(); }
+    });
+
+    // Resize on window changes while open
+    window.addEventListener("resize", ()=>{
+      if(box.style.display === "block") resizeChat();
+    });
+
+    document.addEventListener("keydown", (e)=>{ if(e.key==="Escape") box.style.display="none"; });
+  })();
+</script>
+
+<!-- ===== End Modern Property AI Chat Widget ===== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Spinner Start -->
+  <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner-border text-primary" role="status" style="width:3rem; height:3rem;"></div>
+  </div>
+  <!-- Spinner End -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Topbar Start -->
+    <div class="container-fluid bg-dark text-light px-0 py-2">
+        <div class="row gx-0 d-none d-lg-flex">
+            <div class="col-lg-7 px-5 text-start">
+                <div class="h-100 d-inline-flex align-items-center me-4">
+                    <span class="fa fa-phone-alt me-2"></span>
+                     <span>
+  <a href="tel:+61422552002"
+     style="color:#ffffff;text-decoration:none;font-weight:500;">
+    +61 422 552 002
+  </a>
+</span>
+                </div>
+
+            </div>
+            <div class="col-lg-5 px-5 text-end">
+                <div class="h-100 d-inline-flex align-items-center mx-n2">
+
+<div class="h-100 d-inline-flex align-items-center">
+<span class="bi bi-envelope-fill me-2"></span>
+          <span> modern.properties15@gmail.com </span>
+
+</div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Navbar Start -->
+
+
+
+
+
+<!-- ================= NAVBAR START (MOBILE SCROLL + DROPDOWN FIXED) ================= -->
+<nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
+
+  <!-- LOGO -->
+  <a href="/" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+    <img
+      src="/images/logo2.png"
+      alt="Modern Property Logo"
+      style="
+        height:100px;
+        width:auto;
+        max-width:160px;
+        object-fit:contain;
+        display:block;
+      "
+    >
+  </a>
+
+  <!-- TOGGLER -->
+  <button type="button"
+          class="navbar-toggler me-4"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarCollapse">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <!-- MENU -->
+  <div class="collapse navbar-collapse" id="navbarCollapse">
+
+    <div class="navbar-nav ms-auto p-4 p-lg-0">
+
+      <a href="/" class="nav-item nav-link">Home</a>
+      <a href="/about" class="nav-item nav-link">About</a>
+
+      <!-- SERVICES -->
+      <div class="nav-item dropdown mp-services-dd" style="position:relative;">
+
+        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+          Services
+        </a>
+
+        <div class="dropdown-menu mp-dd-menu"
+             style="
+               margin-top:12px;
+               padding:14px;
+               border-radius:18px;
+               background:linear-gradient(160deg,#0f172a,#020617);
+               box-shadow:0 22px 50px rgba(0,0,0,.45);
+               border:1px solid rgba(255,255,255,.08);
+               width:min(92vw,320px);
+               max-height:70vh;
+               overflow:auto;
+             ">
+
+          <a href="/services/one-off-cleaning" class="dropdown-item mp-dd-item">
+            One Off Cleaning Services
+          </a>
+
+          <a href="/services/regular-cleaning" class="dropdown-item mp-dd-item">
+            Regular Cleaning Services
+          </a>
+
+          <a href="/services/end-off-lease-cleaning" class="dropdown-item mp-dd-item">
+            End of Lease Cleaning Services
+          </a>
+
+          <a href="/services/aged-care-cleaning" class="dropdown-item mp-dd-item">
+            Aged Care Cleaning Services
+          </a>
+
+          <a href="/services/commercial-cleaning-services" class="dropdown-item mp-dd-item">
+            Commercial Cleaning Services
+          </a>
+
+          <a href="/services/additional-services" class="dropdown-item mp-dd-item">
+            Additional Cleaning Services
+          </a>
+
+        </div>
+      </div>
+
+      <a href="/our-teams" class="nav-item nav-link">Our Team</a>
+      <a href="/pricing" class="nav-item nav-link">Pricing</a>
+      <a href="/faqs" class="nav-item nav-link">FAQ's</a>
+
+      <!-- BOOK NOW -->
+      <a href="/contact"
+         class="btn btn-primary py-4 px-lg-4 rounded-0 mp-booknow">
+        Book Now <i class="fa fa-arrow-right ms-3"></i>
+      </a>
+
+    </div>
+  </div>
+
+
+  <!-- ================= MOBILE FIX CSS ================= -->
+  <style>
+
+    /* Dropdown item styling (same look, cleaner) */
+    .mp-dd-item{
+      background:transparent;
+      color:#e5e7eb !important;
+      font-family:'Inter','Poppins',system-ui,sans-serif;
+      font-size:15px;
+      font-weight:500;
+      padding:12px 8px;
+      border:none;
+      border-radius:10px;
+      transition:all .25s ease;
+      line-height:1.3;
+    }
+
+    .mp-dd-item:hover{
+      color:#22c55e !important;
+      padding-left:14px;
+      background:transparent;
+    }
+
+
+    /* ============ MOBILE FIXES ============ */
+    @media (max-width: 991px){
+
+      /* Body scroll unlock */
+      body{
+        overflow:auto !important;
+      }
+
+      /* Navbar menu scroll enable */
+      #navbarCollapse{
+        max-height: calc(100vh - 110px) !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 100px !important;
+      }
+
+      /* Stack menu properly */
+      #navbarCollapse .navbar-nav{
+        width:100%;
+      }
+
+      /* Dropdown normal flow (no overlay) */
+      .mp-services-dd .dropdown-menu{
+        position: static !important;
+        float: none !important;
+        width:100% !important;
+        max-width:100% !important;
+        max-height:none !important;
+        overflow:visible !important;
+        margin-top:10px !important;
+        box-sizing:border-box;
+      }
+
+      /* Book Now always visible */
+      .mp-booknow{
+        width: calc(100% - 32px) !important;
+        margin: 14px 16px 20px !important;
+        display:block !important;
+        text-align:center !important;
+      }
+
+    }
+
+  </style>
+
+</nav>
+<!-- ================= NAVBAR END ================= -->
+
+
+
+
+
+
+
+
+  <!-- Navbar End -->
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Responsive Hero Banner -->
+<div class="hero-wrap">
+  <img src="/img/b4.jpg" alt="Garden Service Banner" class="hero-img">
+</div>
+
+<style>
+  .hero-wrap{
+    width: 100%;
+    overflow: hidden;
+    background: #000; /* fallback */
+  }
+
+  .hero-img{
+    width: 100%;
+    height: 70vh;
+    display: block;
+    object-fit: cover;        /* ✅ desktop full width */
+    object-position: center;
+  }
+
+  /* LARGE DESKTOP */
+  @media (min-width: 1200px){
+    .hero-img{
+      height: 80vh;           /* better visual balance */
+    }
+  }
+
+  /* MOBILE & TABLET */
+  @media (max-width: 768px){
+    .hero-img{
+      height: auto;
+      max-height: 60vh;
+      object-fit: contain;    /* ✅ mobile pe poori image */
+      background: #000;
+    }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ===== QUICK BOOK (DESKTOP ONLY + OVERLAP ON BANNER) ===== -->
+<div class="container-fluid d-none d-lg-block" style="position:relative; z-index:9999; margin-top:-85px;">
+  <div class="container">
+    <div class="row gx-0">
+      <div class="col-12">
+        <div
+          class="bg-white shadow d-flex align-items-center h-100 px-5"
+          style="
+            min-height: 160px;
+            border-radius: 14px;
+            padding-top: 22px;
+            padding-bottom: 22px;
+            position: relative;
+          "
+        >
+          <form id="quickBookForm" style="width:100%;">
+
+            <div class="row g-3" style="margin-bottom:14px;">
+              <div class="col-12 col-lg-3">
+                <input type="text" name="firstName" required placeholder="First name*" class="form-control"
+                  style="height:48px;border-radius:999px;background:#f1f3f5;border:1px solid rgba(0,0,0,0.06);padding-left:18px;font-weight:600;" />
+              </div>
+
+              <div class="col-12 col-lg-3">
+                <input type="text" name="lastName" required placeholder="Last name*" class="form-control"
+                  style="height:48px;border-radius:999px;background:#f1f3f5;border:1px solid rgba(0,0,0,0.06);padding-left:18px;font-weight:600;" />
+              </div>
+
+              <div class="col-12 col-lg-3">
+                <input type="email" name="email" required placeholder="Email*" class="form-control"
+                  style="height:48px;border-radius:999px;background:#f1f3f5;border:1px solid rgba(0,0,0,0.06);padding-left:18px;font-weight:600;" />
+              </div>
+
+              <div class="col-12 col-lg-3">
+                <input type="tel" name="phone" required placeholder="Phone*" class="form-control"
+                  style="height:48px;border-radius:999px;background:#f1f3f5;border:1px solid rgba(0,0,0,0.06);padding-left:18px;font-weight:600;" />
+              </div>
+            </div>
+
+            <div class="row gy-2" style="padding:0 4px;">
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="d-flex align-items-center">
+                  <div class="flex-shrink-0 btn-lg-square rounded-circle bg-light" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;">
+                    <i class="fa fa-shield-alt text-primary"></i>
+                  </div>
+                  <div class="ps-3"><span style="font-weight:800; color:#111; font-size:14px;">100% Guarantee</span></div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="d-flex align-items-center">
+                  <div class="flex-shrink-0 btn-lg-square rounded-circle bg-light" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;">
+                    <i class="fa fa-search text-primary"></i>
+                  </div>
+                  <div class="ps-3"><span style="font-weight:800; color:#111; font-size:14px;">Carefully Screened Staff</span></div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="d-flex align-items-center">
+                  <div class="flex-shrink-0 btn-lg-square rounded-circle bg-light" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;">
+                    <i class="fa fa-check text-primary"></i>
+                  </div>
+                  <div class="ps-3"><span style="font-weight:800; color:#111; font-size:14px;">Trusted & Verified Team</span></div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="d-flex align-items-center">
+                  <div class="flex-shrink-0 btn-lg-square rounded-circle bg-light" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;">
+                    <i class="fa fa-heart text-primary"></i>
+                  </div>
+                  <div class="ps-3"><span style="font-weight:800; color:#111; font-size:14px;">Clean Services</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="qbStatus" style="margin-top:10px;font-weight:900;font-size:12px;min-height:16px;color:#0f172a;"></div>
+
+            <!-- BIG CTA -->
+            <button type="submit" id="qbBtn" class="btn btn-success"
+              style="
+                position:absolute;
+                left:50%;
+                bottom:-26px;
+                transform:translateX(-50%);
+                border-radius:999px;
+                padding:16px 50px;
+                font-weight:900;
+                box-shadow:0 18px 30px rgba(0,0,0,0.25);
+                white-space:nowrap;
+                font-size:18px;
+                letter-spacing:0.2px;
+              ">
+              Book My Clean
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- extra spacing so next section doesn't stick -->
+<div class="d-none d-lg-block" style="height:55px;"></div>
+
+<script>
+(function(){
+  const form = document.getElementById("quickBookForm");
+  const btn  = document.getElementById("qbBtn");
+  const st   = document.getElementById("qbStatus");
+  if(!form) return;
+
+  form.addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    btn.disabled = true;
+    st.textContent = "Sending...";
+
+    const fd = new FormData(form);
+    const firstName = (fd.get("firstName")||"").toString().trim();
+    const lastName  = (fd.get("lastName")||"").toString().trim();
+    const email     = (fd.get("email")||"").toString().trim();
+    const phone     = (fd.get("phone")||"").toString().trim();
+
+    try{
+      const res = await fetch("/api/enquiry",{
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({
+          name: (firstName + " " + lastName).trim(),
+          email,
+          phone,
+          message: "Quick booking enquiry submitted from banner overlap section."
+        })
+      });
+
+      const out = await res.json().catch(()=>({}));
+      if(!res.ok) throw new Error(out.message || "Failed");
+
+      st.textContent = "Booking received. We will contact you shortly.";
+      form.reset();
+    }catch(err){
+      st.textContent = "Not sent. Please try again.";
+    }finally{
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+<!-- ===== QUICK BOOK END ===== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ADDITIONAL SERVICES (Property + Garden) | UL + LI with Icons -->
+<section class="mps-additional" id="additional-services">
+  <div class="container">
+
+    <div class="mps-add-head text-center">
+      <h2 class="mps-add-title">Property Cleaning & Garden Cleaning – Additional Services</h2>
+
+      <p class="mps-add-sub">
+        Our standard services cover essential cleaning, with additional options available to customise your property
+        and garden cleaning for a more detailed finish.
+      </p>
+    </div>
+
+    <!-- Extras List -->
+    <ul class="mps-add-list">
+      <li>Deep Cleaning Add-On</li>
+      <li>Inside Oven & Rangehood Cleaning</li>
+      <li>Fridge Interior Cleaning</li>
+      <li>Inside Cabinets & Drawers</li>
+      <li>Window Cleaning (Internal & External)</li>
+      <li>Steam Carpet Cleaning</li>
+      <li>Balcony & Patio Washdown</li>
+      <li>Wall Spot & Mark Cleaning</li>
+      <li>Green Waste Removal</li>
+      <li>Weeding & Garden Bed Clean-Up</li>
+      <li>Light Hedge Trimming</li>
+      <li>Leaf & Debris Removal</li>
+    </ul>
+
+    <p class="mps-add-bottom text-center">
+      For properties that have not been maintained for 6–12 months or longer, an intensive clean-up may be required.
+    </p>
+
+  </div>
+</section>
+
+<style>
+  /* Section */
+  .mps-additional{
+    background:#fff;
+    padding:clamp(46px,6vw,92px) 0;
+  }
+
+  .mps-add-head{
+    max-width:980px;
+    margin:0 auto 20px;
+    padding:0 14px;
+    text-align:center;
+  }
+
+  .mps-add-title{
+    margin:0 0 10px;
+    font-weight:900;
+    color:#0f172a;
+    font-size:clamp(20px,3vw,34px);
+    letter-spacing:-0.02em;
+  }
+
+  .mps-add-sub{
+    max-width:920px;
+    margin:0 auto;
+    color:#334155;
+    font-size:clamp(13.5px,1.65vw,16px);
+    line-height:1.9;
+  }
+
+  /* UL + LI */
+  .mps-add-list{
+    max-width:820px;
+    margin:0 auto;
+    padding:0 14px;
+    list-style:none;
+    display:grid;
+    gap:10px;
+  }
+
+  .mps-add-list li{
+    position:relative;
+    padding-left:28px;
+    color:#0e8f4d;
+    font-weight:800;
+    font-size:clamp(14px,1.7vw,16px);
+    line-height:1.5;
+  }
+
+  /* Star Icon */
+  .mps-add-list li::before{
+    content:"★";
+    position:absolute;
+    left:0;
+    top:0;
+    color:#0e8f4d;
+    font-size:18px;
+    line-height:1.4;
+  }
+
+  .mps-add-bottom{
+    max-width:920px;
+    margin:22px auto 0;
+    padding:0 14px;
+    color:#0f172a;
+    font-size:clamp(13.5px,1.65vw,16px);
+    line-height:1.9;
+  }
+
+  /* Mobile */
+  @media (max-width:575.98px){
+    .mps-add-list{
+      gap:12px;
+    }
+    .mps-add-list li{
+      padding-left:26px;
+    }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- DEEP CLEANING ADD-ON (Green Section) - Fully Responsive -->
+<section class="mps-addon-green" id="deep-cleaning-addon">
+  <div class="container">
+    <div class="mps-addon-wrap text-center">
+
+      <h2 class="mps-addon-title">Deep Cleaning Add-On</h2>
+
+      <p class="mps-addon-para" style="text-align:justify">
+        When most people book a cleaning service, they want more than a quick tidy-they want their home to feel properly refreshed.
+        Our <strong>Deep Cleaning Add-On</strong> is designed for those times when you need extra attention to detail, built-up areas
+        or hard-to-reach spots. It’s a great option for seasonal resets, pre-inspection preparation, moving in or when your property
+        hasn’t had a detailed clean for a while.
+      </p>
+
+      <h3 class="mps-addon-subtitle">What It Involves</h3>
+
+      <p class="mps-addon-para" style="text-align:justify">
+        Deep cleaning is more detailed than a standard clean and typically adds extra time depending on the size and condition of the
+        home. Some of the tasks our team may perform include:
+      </p>
+
+      <ul class="mps-addon-list">
+        <li>Detailed cleaning of kitchen surfaces, splashback and cupboard exteriors</li>
+        <li>Deep bathroom clean (tiles, grout touch-ups, shower screens and fittings)</li>
+        <li>Extra attention to skirting boards, edges, corners and high-touch areas</li>
+        <li>Spot cleaning marks on walls (where possible)</li>
+        <li>Dusting vents, light switches, door frames and window sills</li>
+        <li>Thorough vacuuming and mopping with focus on build-up areas</li>
+      </ul>
+
+      <h3 class="mps-addon-subtitle">What It Does Not Include</h3>
+
+      <p class="mps-addon-para" style="text-align:justify">
+        Please note that while we provide a detailed deep clean, this add-on does not automatically include specialist services such as
+        <strong>steam carpet cleaning</strong>, <strong>full wall washing</strong>, <strong>mould treatment</strong> or <strong>external window cleaning</strong>.
+        These can be quoted separately if needed.
+      </p>
+
+      <p class="mps-addon-para mps-addon-last" style="text-align:justify">
+        For older homes or heavily soiled areas, results will vary based on condition-but we always put in our best effort and will
+        let you know if anything requires specialised treatment.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ===== Green Section (matches screenshot style) ===== */
+  .mps-addon-green{
+    background:#0e8f4d;
+    padding:clamp(46px,6vw,92px) 0;
+  }
+
+  .mps-addon-wrap{
+    max-width:980px;
+    margin:0 auto;
+    padding:0 clamp(14px,2vw,20px);
+  }
+
+  .mps-addon-title{
+    margin:0 0 14px 0;
+    color:#fff;
+    font-weight:900;
+    letter-spacing:-0.02em;
+    font-size:clamp(22px,3.2vw,44px);
+    line-height:1.15;
+  }
+
+  .mps-addon-subtitle{
+    margin:22px 0 10px 0;
+    color:#fff;
+    font-weight:900;
+    font-size:clamp(15px,2vw,18px);
+  }
+
+  .mps-addon-para{
+    margin:0 auto 16px auto;
+    max-width:920px;
+    color:rgba(255,255,255,0.94);
+    font-size:clamp(13.5px,1.65vw,16px);
+    line-height:1.95;
+  }
+  .mps-addon-para strong{ color:#fff; font-weight:900; }
+
+  /* List */
+  .mps-addon-list{
+    list-style:none;
+    padding:0;
+    margin:0 auto 6px auto;
+    max-width:780px;
+    display:grid;
+    gap:10px;
+  }
+
+  .mps-addon-list li{
+    position:relative;
+    padding-left:28px;
+    text-align:left;
+    color:rgba(255,255,255,0.95);
+    font-weight:700;
+    font-size:clamp(13.5px,1.6vw,15.5px);
+    line-height:1.75;
+  }
+
+  .mps-addon-list li::before{
+    content:"•";
+    position:absolute;
+    left:10px;
+    top:0;
+    color:#fff;
+    font-weight:900;
+    font-size:22px;
+    line-height:1.3;
+    opacity:.95;
+  }
+
+  .mps-addon-last{ margin-bottom:0; }
+
+  @media (max-width:575.98px){
+    .mps-addon-list li{ padding-left:26px; }
+    .mps-addon-list li::before{ left:8px; }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ===== Fridge Cleaning (Single Before/After Image) ===== -->
+<section class="mp-fridge-clean">
+
+  <div class="mp-wrap">
+
+    <h2>Fridge Cleaning</h2>
+
+    <p   style="text-align:justify">
+      Our fridge cleans are simple and thorough - we empty the fridge, remove and wash shelves,
+      drawers and compartments, then deep-clean the entire interior before putting everything back neatly.
+    </p>
+
+    <p  style="text-align:justify">
+      Please note: if you have an exceptionally large fridge, extra charges may apply.
+    </p>
+
+    <h4>How to book?</h4>
+
+    <p  style="text-align:justify">
+      You can book a flat rate fridge clean and add the inside-fridge service as an extra or request it
+      within an hourly service. Please allow approx. 45 minutes for the fridge clean.
+    </p>
+
+    <!-- Center Image -->
+    <div class="mp-single-img">
+      <img src="/img/before1.jpg" alt="Fridge Before and After Cleaning">
+    </div>
+
+    <!-- Buttons -->
+    <div class="mp-btns">
+      <a href="/pricing" class="btn-dark">Extras Pricing</a>
+      <a href="/contact" class="btn-green">Clean My Fridge</a>
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+/* ===== Base ===== */
+.mp-fridge-clean{
+  padding:50px 15px;
+  font-family:Segoe UI, Arial, sans-serif;
+  background:#fff;
+}
+
+.mp-wrap{
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+}
+
+.mp-wrap h2{
+  color:#0b2a1a;
+  font-size:36px;
+  font-weight:800;
+}
+
+.mp-wrap h4{
+  margin-top:20px;
+  font-weight:700;
+}
+
+.mp-wrap p{
+  max-width:750px;
+  margin:8px auto;
+  line-height:1.6;
+  color:#374151;
+  font-size:15px;
+}
+
+/* ===== Image Center ===== */
+.mp-single-img{
+  margin:30px auto 0;
+  max-width:420px;     /* controls image width */
+  width:100%;
+  box-shadow:0 10px 25px rgba(0,0,0,0.12);
+}
+
+.mp-single-img img{
+  width:100%;
+  height:auto;         /* no cut */
+  display:block;
+  object-fit:contain;  /* full image visible */
+  background:#f3f4f6;
+}
+
+/* Mobile */
+@media(max-width:600px){
+  .mp-wrap h2{
+    font-size:28px;
+  }
+
+  .mp-single-img{
+    max-width:320px;
+  }
+}
+
+/* ===== Buttons ===== */
+.mp-btns{
+  margin-top:25px;
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.btn-dark{
+  background:#000;
+  color:#fff;
+  padding:12px 20px;
+  font-weight:700;
+  text-decoration:none;
+}
+
+.btn-green{
+  background:#16a34a;
+  color:#fff;
+  padding:12px 20px;
+  font-weight:700;
+  text-decoration:none;
+}
+
+.btn-dark:hover,
+.btn-green:hover{
+  opacity:0.9;
+}
+
+/* Mobile buttons */
+@media(max-width:400px){
+  .btn-dark,
+  .btn-green{
+    width:100%;
+    max-width:260px;
+  }
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- BALCONY & PATIO WASHDOWN (Fully Responsive + Attractive CTA + Extras Text + Pulse + Mobile Sticky) -->
+<section class="mps-simple-page" id="balcony-patio-washdown">
+  <div class="container">
+    <div class="mps-simple-wrap">
+
+      <h2 class="mps-simple-title">Balcony &amp; Patio Washdown</h2>
+
+      <p class="mps-simple-para">
+        Our Balcony &amp; Patio Washdown is a straightforward add-on designed to freshen up your outdoor areas. We remove loose debris,
+        sweep and tidy the space, then wash down surfaces to help lift dirt, dust, and everyday grime. It’s ideal for apartments,
+        townhouses, and homes where balconies, patios, or small courtyards need a quick reset for a cleaner, more presentable finish.
+      </p>
+
+      <p class="mps-simple-para">
+        Please note that if your outdoor area has heavy build-up (such as thick moss, stubborn stains, or long-term neglect), additional
+        time may be required. We can also include basic spot cleaning around doors, rails, and visible edges to improve overall
+        presentation where accessible.
+      </p>
+
+      <p class="mps-simple-para">
+        Please also note that we do not provide high-pressure cleaning as part of this standard washdown. If you require pressure
+        washing for driveways, large concrete areas, or deep stain removal, we can quote that separately depending on the surface and
+        condition.
+      </p>
+
+      <h3 class="mps-simple-subtitle">How to book?</h3>
+
+      <p class="mps-simple-para">
+        You can add Balcony &amp; Patio Washdown to a regular clean, end of lease clean, or deep clean as an optional extra. Simply select
+        it during booking or mention it when requesting your quote. If you are booking by the hour, you can also request that it is
+        completed within your allocated time—please allow approximately 20–45 minutes depending on size and condition.
+      </p>
+
+      <!-- 🔥 Attractive CTA -->
+      <div class="mps-btn-wrap">
+        <a href="/contact" class="mps-book-btn mps-pulse">
+          Book My Clean <span class="mps-btn-arrow">→</span>
+        </a>
+        <div class="mps-btn-note">No obligation • Free quote • Quick response</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ✅ Mobile Sticky CTA (Only on mobile) -->
+<div class="mps-sticky-cta">
+  <a href="/contact" class="mps-sticky-btn">
+    Book My Clean <span class="mps-sticky-arrow">→</span>
+  </a>
+</div>
+
+<style>
+  .mps-simple-page{
+    background:#fff;
+    padding:clamp(46px,6vw,92px) 0;
+  }
+
+  .mps-simple-wrap{
+    max-width:980px;
+    margin:0 auto;
+    padding:0 14px;
+    text-align:center;
+  }
+
+  .mps-simple-title{
+    margin:0 0 14px;
+    font-weight:900;
+    color:#0f172a;
+    font-size:clamp(22px,3.2vw,44px);
+    letter-spacing:-0.02em;
+  }
+
+  .mps-simple-subtitle{
+    margin:18px 0 8px;
+    font-weight:900;
+    color:#0f172a;
+    font-size:clamp(14px,2vw,18px);
+  }
+
+  .mps-simple-para{
+    margin:0 auto 14px;
+    max-width:920px;
+    color:#334155;
+    font-size:clamp(13.5px,1.65vw,16px);
+    line-height:1.95;
+    text-align:justify;
+    text-justify:inter-word;
+  }
+
+  /* ===== CTA Button ===== */
+  .mps-btn-wrap{ margin-top:34px; }
+
+  .mps-book-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 40px;
+    background:linear-gradient(135deg,#16a34a,#0e8f4d);
+    color:#fff;
+    font-weight:900;
+    font-size:15px;
+    border-radius:999px;
+    text-decoration:none;
+    letter-spacing:.4px;
+    box-shadow:0 12px 24px rgba(14,143,77,.35);
+    transition:all .3s ease;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .mps-book-btn::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent);
+    transform:translateX(-100%);
+    transition:transform .6s ease;
+  }
+  .mps-book-btn:hover::after{ transform:translateX(100%); }
+
+  .mps-book-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 18px 34px rgba(14,143,77,.45);
+  }
+
+  .mps-btn-arrow{
+    font-size:18px;
+    transition:transform .3s ease;
+  }
+  .mps-book-btn:hover .mps-btn-arrow{ transform:translateX(6px); }
+
+  .mps-btn-note{
+    margin-top:10px;
+    font-size:13px;
+    color:#475569;
+    font-weight:600;
+  }
+
+  /* ✅ Pulse Animation (subtle) */
+  .mps-pulse{
+    animation:pulseGlow 2.4s infinite;
+  }
+  @keyframes pulseGlow{
+    0%{ box-shadow:0 12px 24px rgba(14,143,77,.32); }
+    50%{ box-shadow:0 18px 36px rgba(14,143,77,.55); }
+    100%{ box-shadow:0 12px 24px rgba(14,143,77,.32); }
+  }
+
+  /* ===== Mobile Sticky CTA ===== */
+  .mps-sticky-cta{
+    position:fixed;
+    left:0; right:0; bottom:0;
+    padding:10px 14px;
+    background:rgba(255,255,255,.92);
+    backdrop-filter: blur(10px);
+    border-top:1px solid rgba(15,23,42,.10);
+    display:none;
+    z-index:9999;
+  }
+
+  .mps-sticky-btn{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    padding:14px 18px;
+    border-radius:999px;
+    font-weight:900;
+    text-decoration:none;
+    color:#fff;
+    background:linear-gradient(135deg,#16a34a,#0e8f4d);
+    box-shadow:0 14px 28px rgba(14,143,77,.35);
+  }
+
+  .mps-sticky-arrow{
+    font-size:18px;
+  }
+
+  /* Show sticky only on mobile */
+  @media(max-width:575.98px){
+    .mps-book-btn{ padding:14px 30px; font-size:14px; }
+    .mps-sticky-cta{ display:block; }
+    /* extra bottom space so sticky doesn't cover content */
+    body{ padding-bottom:74px; }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- GREEN WASTE REMOVAL (Green Section) - Fully Responsive -->
+<section class="mps-addon-green" id="green-waste-removal">
+  <div class="container">
+    <div class="mps-addon-wrap text-center">
+
+      <h2 class="mps-addon-title">Green Waste Removal</h2>
+
+      <p class="mps-addon-para">
+        Green waste can build up quickly after a garden tidy-up—branches, leaves, weeds, palm fronds, and general garden debris.
+        Our <strong>Green Waste Removal</strong> add-on makes it easy to leave your outdoor space clean and clutter-free after the job is done.
+        We collect and remove garden waste generated during your service, helping restore a neat finish without you needing to organise
+        bags, bins, or multiple trips to disposal.
+      </p>
+
+      <h3 class="mps-addon-subtitle">What It Involves</h3>
+
+      <p class="mps-addon-para">
+        Green waste removal depends on access and volume. Some of the tasks our team may perform include:
+      </p>
+
+      <ul class="mps-addon-list">
+        <li>Collecting leaves, weeds, and loose garden debris</li>
+        <li>Gathering branches, prunings, hedge cuttings and palm fronds</li>
+        <li>Bagging or bundling waste neatly for safe removal</li>
+        <li>Loading waste from the garden area (where access allows)</li>
+        <li>Clearing final leftover debris from pathways and garden edges</li>
+        <li>Removing green waste as part of your garden cleaning service</li>
+      </ul>
+
+      <h3 class="mps-addon-subtitle">What It Does Not Include</h3>
+
+      <p class="mps-addon-para">
+        Please note that this service does not include removal of <strong>soil, rocks, bricks, concrete, timber offcuts, household rubbish,
+        furniture, or construction materials</strong>. If mixed waste is required to be removed, we can quote separately based on the type
+        of waste and disposal requirements.
+      </p>
+
+      <p class="mps-addon-para mps-addon-last">
+        If the volume is larger than expected, we may recommend a second load or staged removal. We’ll always keep you informed and
+        confirm any additional costs before proceeding.
+      </p>
+
+      <!-- Optional CTA (keep or remove) -->
+      <div class="mps-btn-wrap" style="margin-top:28px;">
+        <a href="/contact" class="mps-book-btn mps-pulse">
+          Book Green Waste Removal <span class="mps-btn-arrow">→</span>
+        </a>
+        
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ===== Green Section (same style) ===== */
+  .mps-addon-green{
+    background:#0e8f4d;
+    padding:clamp(46px,6vw,92px) 0;
+  }
+
+  .mps-addon-wrap{
+    max-width:980px;
+    margin:0 auto;
+    padding:0 clamp(14px,2vw,20px);
+    text-align:center;
+  }
+
+  .mps-addon-title{
+    margin:0 0 14px 0;
+    color:#fff;
+    font-weight:900;
+    letter-spacing:-0.02em;
+    font-size:clamp(22px,3.2vw,44px);
+    line-height:1.15;
+  }
+
+  .mps-addon-subtitle{
+    margin:22px 0 10px 0;
+    color:#fff;
+    font-weight:900;
+    font-size:clamp(15px,2vw,18px);
+  }
+
+  .mps-addon-para{
+    margin:0 auto 16px auto;
+    max-width:920px;
+    color:rgba(255,255,255,0.94);
+    font-size:clamp(13.5px,1.65vw,16px);
+    line-height:1.95;
+  }
+  .mps-addon-para strong{ color:#fff; font-weight:900; }
+
+  /* List */
+  .mps-addon-list{
+    list-style:none;
+    padding:0;
+    margin:0 auto 6px auto;
+    max-width:820px;
+    display:grid;
+    gap:10px;
+    text-align:left;
+  }
+
+  .mps-addon-list li{
+    position:relative;
+    padding-left:28px;
+    color:rgba(255,255,255,0.95);
+    font-weight:700;
+    font-size:clamp(13.5px,1.6vw,15.5px);
+    line-height:1.75;
+  }
+
+  .mps-addon-list li::before{
+    content:"•";
+    position:absolute;
+    left:10px;
+    top:0;
+    color:#fff;
+    font-weight:900;
+    font-size:22px;
+    line-height:1.3;
+    opacity:.95;
+  }
+
+  .mps-addon-last{ margin-bottom:0; }
+
+  /* CTA Button (optional) */
+  .mps-book-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 40px;
+    background:linear-gradient(135deg,#16a34a,#0e8f4d);
+    color:#fff;
+    font-weight:900;
+    font-size:15px;
+    border-radius:999px;
+    text-decoration:none;
+    letter-spacing:.4px;
+    box-shadow:0 12px 24px rgba(0,0,0,.18);
+    transition:all .3s ease;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .mps-book-btn::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent);
+    transform:translateX(-100%);
+    transition:transform .6s ease;
+  }
+  .mps-book-btn:hover::after{ transform:translateX(100%); }
+
+  .mps-book-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 18px 34px rgba(0,0,0,.22);
+  }
+
+  .mps-btn-arrow{
+    font-size:18px;
+    transition:transform .3s ease;
+  }
+  .mps-book-btn:hover .mps-btn-arrow{ transform:translateX(6px); }
+
+  .mps-btn-note{
+    font-size:13px;
+    color:rgba(255,255,255,0.9);
+    font-weight:600;
+  }
+
+  .mps-pulse{ animation:pulseGlow 2.4s infinite; }
+  @keyframes pulseGlow{
+    0%{ box-shadow:0 12px 24px rgba(0,0,0,.18); }
+    50%{ box-shadow:0 18px 36px rgba(0,0,0,.28); }
+    100%{ box-shadow:0 12px 24px rgba(0,0,0,.18); }
+  }
+
+  @media (max-width:575.98px){
+    .mps-addon-list li{ padding-left:26px; }
+    .mps-addon-list li::before{ left:8px; }
+    .mps-book-btn{ padding:14px 30px; font-size:14px; }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<footer
+  class="container-fluid text-light footer mt-5 py-5 wow fadeIn"
+  data-wow-delay="0.1s"
+
+
+style="
+  width:100%;
+  background-color:#0b2a1a;
+
+  background-image:
+    linear-gradient(rgba(0,0,0,0.22), rgba(0,0,0,0.22)),
+    url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%230b2a1a%22/%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%220.07%22%3E%3Cpolygon points=%22150,25 155,40 170,40 158,50 163,65 150,55 137,65 142,50 130,40 145,40%22/%3E%3Cpolygon points=%2260,110 64,120 76,120 66,128 70,140 60,132 50,140 54,128 44,120 56,120%22/%3E%3Cpolygon points=%22240,110 244,120 256,120 246,128 250,140 240,132 230,140 234,128 224,120 236,120%22/%3E%3Cpolygon points=%22100,220 104,230 116,230 106,238 110,250 100,242 90,250 94,238 84,230 96,230%22/%3E%3Cpolygon points=%22200,220 204,230 216,230 206,238 210,250 200,242 190,250 194,238 184,230 196,230%22/%3E%3C/g%3E%3C/svg%3E');
+
+  background-repeat: repeat;
+  background-size: 250px;
+"
+
+
+
+
+
+
+>
+  <div class="container py-5">
+    <div class="row g-5">
+
+      <!-- Our Office -->
+      <div class="col-lg-3 col-md-6">
+        <h4 class="text-white mb-4">Our Office</h4>
+
+        <p class="mb-2 d-flex align-items-start">
+          <i class="fa fa-map-marker-alt me-3 mt-1"></i>
+          <span>57 Coorie Cres,<br>Rosanna 3084</span>
+        </p>
+
+        <p class="mb-2 d-flex align-items-center">
+          <i class="fa fa-phone-alt me-3"></i>
+          <span>+61 422 552 002</span>
+        </p>
+
+        <p class="mb-2 d-flex align-items-center">
+          <i class="fa fa-envelope me-3"></i>
+          <span>modern.properties15@gmail.com</span>
+        </p>
+
+        <div class="d-flex pt-2">
+          <a
+            class="btn btn-square btn-outline-light rounded-circle me-2"
+            href="https://www.instagram.com/modern.properties15/"
+            target="_blank"
+            aria-label="Instagram"
+            style="display:flex; align-items:center; justify-content:center;"
+          >
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="col-lg-3 col-md-6">
+        <h4 class="text-white mb-4">Services</h4>
+        <a class="btn btn-link text-light" href="/services/one-off-cleaning">One Off Cleaning Services</a>
+        <a class="btn btn-link text-light" href="/services/regular-cleaning">Regular Cleaning Services</a>
+        <a class="btn btn-link text-light" href="/services/end-off-lease-cleaning">End Off Lease cleaning Services</a>
+        <a class="btn btn-link text-light" href="/services/aged-care-cleaning">Aged Care Cleaning Services</a>
+        <a class="btn btn-link text-light" href="/services/commercial-cleaning-services">Commercial Cleaning Services</a>
+        <a class="btn btn-link text-light" href="/services/additional-services">Additional Services</a>
+      </div>
+
+      <!-- Our Links -->
+      <div class="col-lg-3 col-md-6">
+        <h4 class="text-white mb-4">Our Links</h4>
+        <a class="btn btn-link text-light" href="/about">About Us</a>
+        <a class="btn btn-link text-light" href="/services/one-off-cleaning">Services</a>
+        <a class="btn btn-link text-light" href="/our-teams">Our Team</a>
+        <a class="btn btn-link text-light" href="/pricing">Pricing</a>
+        <a class="btn btn-link text-light" href="/contact">Contact Us</a>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<!-- ✅ NEW: Legal Links (Footer ke niche, Copyright ke upar) -->
+<style>
+  .mp-legalbar{
+    width:100%;
+    background:#071d12; /* same family as copyright bg */
+    border-top:1px solid rgba(255,255,255,.10);
+    border-bottom:1px solid rgba(255,255,255,.10);
+  }
+  .mp-legalbar .mp-legalwrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px 16px;
+    padding:10px 12px;
+    text-align:center;
+  }
+  .mp-legalbar a{
+    color:rgba(255,255,255,.92);
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    line-height:1.2;
+    padding:6px 10px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.04);
+    transition:all .2s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .mp-legalbar a:hover{
+    color:#fff;
+    background:rgba(255,255,255,.10);
+    border-color:rgba(255,255,255,.26);
+    transform:translateY(-1px);
+  }
+  .mp-legalbar .mp-dot{
+    width:4px;height:4px;border-radius:50%;
+    background:rgba(255,255,255,.35);
+    display:inline-block;
+  }
+  @media (max-width:575.98px){
+    .mp-legalbar a{
+      font-size:13px;
+      padding:7px 10px;
+    }
+  }
+</style>
+
+<div class="mp-legalbar">
+  <div class="container">
+    <div class="mp-legalwrap">
+      <a href="/terms-and-conditions" aria-label="Terms and Conditions">
+        <i class="fa fa-file-contract"></i> Terms &amp; Conditions
+      </a>
+      <span class="mp-dot" aria-hidden="true"></span>
+      <a href="/privacy-policy" aria-label="Privacy Policy">
+        <i class="fa fa-user-shield"></i> Privacy Policy
+      </a>
+      <span class="mp-dot" aria-hidden="true"></span>
+      <a href="/disclaimer" aria-label="Disclaimer">
+        <i class="fa fa-exclamation-triangle"></i> Disclaimer
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Copyright -->
+<div class="container-fluid py-4" style="background:#071d12;">
+  <div class="container">
+    <div class="row">
+      <div class="col text-center text-light">
+        Copyright ©
+        <a href="/" class="text-decoration-underline text-light fw-semibold">
+          Modern Property
+        </a>
+        All Rights Reserved.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Back to Top -->
+
+  <!-- JavaScript Libraries -->
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/lib/wow/wow.min.js"></script>
+  <script src="/lib/easing/easing.min.js"></script>
+  <script src="/lib/waypoints/waypoints.min.js"></script>
+  <script src="/lib/owlcarousel/owl.carousel.min.js"></script>
+  <script src="/lib/counterup/counterup.min.js"></script>
+  <script src="/lib/parallax/parallax.min.js"></script>
+  <script src="/lib/isotope/isotope.pkgd.min.js"></script>
+  <script src="/lib/lightbox/js/lightbox.min.js"></script>
+
+  <!-- Template Javascript -->
+  <script src="/js/main.js"></script>
+</body>
+</html>

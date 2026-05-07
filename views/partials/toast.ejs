@@ -1,0 +1,38 @@
+<% if (typeof message !== "undefined" && message) { %>
+  <div id="toast" class="toast-box">
+    <span><%= message %></span>
+  </div>
+
+  <style>
+    .toast-box {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #1f9d55;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      font-size: 0.9rem;
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+    }
+    .toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      setTimeout(() => toast.classList.add("show"), 100);
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    });
+  </script>
+<% } %>

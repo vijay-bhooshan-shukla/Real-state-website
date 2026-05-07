@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Property</title>
+<link rel="icon" type="image/png" href="img/logo.png">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">  
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- 3D CARD + RESPONSIVE FORM STYLES -->
+    <style>
+      .gc-bg {
+        min-height: 100vh;
+        background: #eaf5ea;
+        padding: 28px 15px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      /* form + map wrapper */
+      .gc-wrapper {
+        width: 100%;
+        max-width: 1200px;
+        display: flex;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      /* LEFT: 3D form card */
+      .gc-card {
+        flex: 1;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        background: linear-gradient(145deg, #ffffff, #f6fff7);
+        border-radius: 28px;
+        padding: 24px 24px 30px;
+        border: 1px solid #dbeedd;
+        box-shadow:
+          0 18px 32px rgba(0, 0, 0, 0.14),
+          0 8px 18px rgba(0, 0, 0, 0.08),
+          0 -3px 8px rgba(255, 255, 255, 0.9) inset;
+      }
+
+      .gc-heading {
+        text-align: center;
+        margin: 4px 0 2px;
+        color: #0f5132;
+        font-size: 24px;
+        font-weight: 700;
+        padding-bottom: 8px;
+      
+      }
+
+      .gc-subheading {
+        text-align: center;
+        margin: 0 0 14px;
+        color: #0f5132;
+        font-size: 20px;
+        font-weight: 600;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+      }
+
+      .gc-row-2col {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+
+      .gc-label {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 13px;
+        color: #333;
+      }
+
+      .gc-input,
+      .gc-select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 9px 14px;
+        border-radius: 40px;
+        border: 1px solid #d6ead6;
+        outline: none;
+        background: #ffffff;
+        
+        box-shadow:
+          0 3px 8px rgba(0, 0, 0, 0.10),
+          0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+        font-size: 13px;
+      }
+
+      .gc-textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 14px;
+        border-radius: 18px;
+        border: 1px solid #d6ead6;
+        outline: none;
+        background: #ffffff;
+        box-shadow:
+          0 3px 8px rgba(0, 0, 0, 0.10),
+          0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+        font-size: 13px;
+        resize: vertical;
+      }
+
+      .gc-section-title {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #6c757d;
+        margin-top: 22px;
+        margin-bottom: 5px;
+      }
+
+      .gc-radio,
+      .gc-checkbox {
+        margin-right: 4px;
+      }
+
+      .gc-btn {
+        width: 100%;
+        margin-top: 22px;
+        padding: 11px;
+        background: linear-gradient(135deg, #2e8b57, #1f6b40);
+        border: none;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 40px;
+        cursor: pointer;
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+        transition: all 0.18s ease-out;
+      }
+
+      .gc-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 9px 18px rgba(0, 0, 0, 0.26);
+      }
+
+      .gc-btn:active {
+        transform: translateY(0);
+        box-shadow: 0 4px 9px rgba(0, 0, 0, 0.22);
+      }
+
+      /* RIGHT: map card */
+      .gc-map {
+        flex: 1;
+        min-height: 480px;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 18px 32px rgba(0, 0, 0, 0.14);
+        background: #dfe9df;
+      }
+
+      .gc-map iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      /* responsive – mobile par stack */
+      @media (max-width: 992px) {
+        .gc-bg {
+          padding: 24px 12px;
+        }
+        .gc-wrapper {
+          flex-direction: column;
+        }
+        .gc-map {
+          min-height: 320px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .gc-card {
+          padding: 20px 16px 24px;
+          border-radius: 22px;
+        }
+        .gc-row-2col {
+          flex-direction: column;
+          gap: 8px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .gc-bg {
+          padding: 18px 10px;
+        }
+        .gc-card {
+          padding: 18px 12px 22px;
+        }
+      }
+    </style>
+
+</head>
+<body>
+
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;"></div>
+    </div>
+    <!-- Spinner End -->
+
+    <!-- Topbar Start -->
+    <div class="container-fluid bg-dark text-light px-0 py-2">
+        <div class="row gx-0 d-none d-lg-flex">
+            <div class="col-lg-7 px-5 text-start">
+                <div class="h-100 d-inline-flex align-items-center me-4">
+                    <span class="fa fa-phone-alt me-2"></span>
+                    <span>+61 422 552 002</span>
+                </div>
+            </div>
+            <div class="col-lg-5 px-5 text-end">
+                <div class="h-100 d-inline-flex align-items-center mx-n2">
+                    <div class="h-100 d-inline-flex align-items-center">
+                        <span class="far fa-envelope me-2"></span>
+                        <span>modern.properties15@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+<!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
+
+
+
+
+
+<a href="/" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+    <img
+        src="/images/logo2.png"
+        alt="Modern Property Logo"
+        style="
+            height:100px;
+            width:auto;
+            max-width:160px;
+            object-fit:contain;
+            display:block;
+        "
+    >
+</a>
+
+
+
+
+    <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto p-4 p-lg-0">
+
+            <a href="/" class="nav-item nav-link">Home</a>
+            <a href="/about" class="nav-item nav-link">About</a>
+            <a href="/services" class="nav-item nav-link">Services</a>
+            <a href="/pricing" class="nav-item nav-link">Pricing</a>
+             <a href="" class="btn btn-primary py-4 px-lg-4 rounded-0 ">Book Now<i class="fa fa-arrow-right ms-3"></i></a>
+
+
+        </div>
+    </div>
+</nav>
+<!-- Navbar End -->
+
+
+   <!-- Page Header Start -->
+<div class="container-fluid p-0">
+  <img src="img/ban3.jpg" alt="Banner"
+       class="w-100 img-fluid"
+       style="height: 40vh; min-height: 220px; max-height: 420px; object-fit: cover;">
+</div>
+<!-- Page Header End -->
+
+    <div class="text-center mx-auto wow fadeInUp" data-wow-delay="0.1s" style="max-width: 500px;">
+                <p class="fs-4 fw-bold text-primary" style="padding-top: 20px;">Contact Us</p>
+                <h4 class="fs-4 mb-5">  If you have any queries, Please reach out to us contact anytime.
+</h4>
+            </div>
+
+    <!-- 3D FORM CARD + MAP -->
+    <section class="gc-bg">
+      <div class="gc-wrapper">
+
+        <!-- LEFT: 3D FORM -->
+        <div class="gc-card">
+          <h2 class="gc-heading">Modern Property Service </h2>
+      
+
+  <!-- ✅ SUCCESS / ERROR MESSAGE (PASTE HERE) -->
+  <% if (success) { %>
+    <div style="background:#e6f7ee;padding:15px;border-radius:10px;margin-bottom:20px;color:#1b7a4a;">
+      ✅ Your request has been submitted successfully.
+      <% if (requestId) { %>
+        <br/><b>Request ID:</b> <%= requestId %>
+      <% } %>
+    </div>
+  <% } %>
+
+  <% if (errors && errors.length) { %>
+    <div style="background:#fdecea;padding:15px;border-radius:10px;margin-bottom:20px;color:#a94442;">
+      <% errors.forEach(e => { %>
+        <div>• <%= e.msg %></div>
+      <% }) %>
+    </div>
+  <% } %>
+  <!-- ✅ END MESSAGE BLOCK -->
+
+
+
+          <form action="/contact" method="POST" style="margin:0;">
+
+            <!-- CONTACT -->
+            <div class="gc-row-2col">
+              <div style="flex:1; min-width:220px;">
+                <label class="gc-label">First name</label>
+                <input type="text"  name="firstName" required class="gc-input">
+              </div>
+
+              <div style="flex:1; min-width:220px;">
+                <label class="gc-label">Last name</label>
+                <input type="text"  name="lastName" required class="gc-input">
+              </div>
+            </div>
+
+            <div class="gc-row-2col">
+              <div style="flex:1; min-width:220px;">
+                <label class="gc-label">Phone</label>
+                <input type="tel" name="phone" required class="gc-input">
+              </div>
+
+              <div style="flex:1; min-width:220px;">
+                <label class="gc-label">Email</label>
+                <input type="email" name="email" required class="gc-input">
+              </div>
+            </div>
+
+            <!-- ADDRESS -->
+            <h4 class="gc-section-title">Address</h4>
+
+            <div style="margin-top:4px;">
+              <label class="gc-label">Street address</label>
+              <input type="text" name="streetAddress" required class="gc-input">
+            </div>
+
+            <div class="gc-row-2col" style="margin-top:14px;">
+              <div style="flex:1; min-width:200px;">
+                <label class="gc-label">City</label>
+                <input type="text" name="city" required class="gc-input">
+              </div>
+
+              <div style="flex:0.8; min-width:140px;">
+                <label class="gc-label">State</label>
+                <select required name="state" class="gc-select">
+                  <option value="">Select</option>
+                  <option value="">Select State</option>
+    <option value="VIC">Victoria (VIC)</option>
+    <option value="NSW">New South Wales (NSW)</option>
+    <option value="QLD">Queensland (QLD)</option>
+    <option value="SA">South Australia (SA)</option>
+    <option value="WA">Western Australia (WA)</option>
+    <option value="TAS">Tasmania (TAS)</option>
+    <option value="ACT">Australian Capital Territory (ACT)</option>
+    <option value="NT">Northern Territory (NT)</option>
+                </select>
+              </div>
+
+              <div style="flex:0.8; min-width:130px;">
+                <label class="gc-label">ZIP Code</label>
+                <input type="text" name="zipCode" required class="gc-input">
+              </div>
+            </div>
+
+            <!-- SERVICE DETAILS -->
+            <h4 class="gc-section-title" style="margin-top:28px;">Service Details</h4>
+
+            <textarea rows="3" class="gc-textarea" name="serviceDetails"
+              placeholder="Describe your garden / access / special requests"></textarea>
+
+            <p style="margin-top:14px; margin-bottom:4px;font-size:14px;">What type of cleaning?</p>
+
+            <label style="display:block; margin-bottom:2px; font-size:14px;">
+              <input type="radio" name="cleaningType" required class="gc-radio"> Basic Maintenance
+            </label>
+            <label style="display:block; font-size:14px;">
+              <input type="radio" name="cleaningType" class="gc-radio"> Deep Clean / Seasonal
+            </label>
+
+           
+
+            
+
+            <p style="margin-top:14px; margin-bottom:4px;font-size:14px;">Preferred arrival time</p>
+
+            <label style="display:block; font-size:14px;">
+              <input type="radio"  name="arrivalTime" checked class="gc-radio"> Any time
+            </label>
+            <label style="display:block; font-size:14px;">
+              <input type="radio"  name="arrivalTime" class="gc-radio"> Morning</label>
+            <label style="display:block; font-size:14px;">
+              <input type="radio"  name="arrivalTime" class="gc-radio"> Afternoon</label>
+            <label style="display:block; font-size:14px;">
+              <input type="radio"  name="arrivalTime" class="gc-radio"> Evening</label>
+
+            <!-- SUBMIT -->
+            <button type="submit" class="gc-btn">
+              Submit Request
+            </button>
+
+          </form>
+        </div>
+
+        <!-- RIGHT: GOOGLE MAP (57 Coorie Cres, Rosanna 3084) -->
+        <div class="gc-map">
+          <iframe
+            src="https://www.google.com/maps?q=57+Coorie+Cres,+Rosanna+VIC+3084,+Australia&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-light footer mt-5 py-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-white mb-4">Our Office</h4>
+
+                    <p class="mb-2 d-flex align-items-start">
+                        <i class="fa fa-map-marker-alt me-3 mt-1"></i>
+                        <span>57 Coorie Cres,<br>Rosanna 3084</span>
+                    </p>
+
+                    <p class="mb-2 d-flex align-items-center">
+                        <i class="fa fa-phone-alt me-3"></i>
+                        <span>+61 422 552 002</span>
+                    </p>
+
+                    <p class="mb-2 d-flex align-items-center">
+                        <i class="fa fa-envelope me-3"></i>
+                        <span>modern.properties15@gmail.com</span>
+                    </p>
+
+                  
+
+
+
+
+
+
+
+
+
+
+<div class="d-flex pt-2">
+  <a class="btn btn-square btn-outline-light rounded-circle me-2"
+     href="https://www.instagram.com/modern.properties15/"
+     target="_blank"
+     aria-label="Instagram"
+     style="display:flex; align-items:center; justify-content:center;">
+     
+    <i class="fab fa-instagram"></i>
+
+  </a>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-white mb-4">Services</h4>
+                    <a class="btn btn-link" href="/services">Landscaping</a>
+                    <a class="btn btn-link" href="/services">Pruning plants</a>
+                    <a class="btn btn-link" href="/services">Garden Maintenance</a>
+                    <a class="btn btn-link" href="/services">Green Technology</a>
+                    <a class="btn btn-link" href="/services">Eco-Friendly Solutions</a>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-white mb-4">Our Links</h4>
+                    <a class="btn btn-link" href="/about">About Us</a>
+                    <a class="btn btn-link" href="/services">Services</a>
+                    <a class="btn btn-link" href="/pricing">Pricing</a>
+                     <a class="btn btn-link" href="/contact">Contact Us</a>
+                    <a class="btn btn-link" href="/register">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Copyright Start -->
+    <div class="container-fluid copyright py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    Copyright &copy; 
+                    <a class="border-bottom" href="/">Modern Property</a>
+                    All Rights Reserved.
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Copyright End -->
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top">
+        <i class="bi bi-arrow-up"></i>
+    </a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/parallax/parallax.min.js"></script>
+    <script src="lib/isotope/isotope.pkgd.min.js"></script>
+    <script src="lib/lightbox/js/lightbox.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

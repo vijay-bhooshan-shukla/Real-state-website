@@ -1,0 +1,1754 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Property</title>
+  <link rel="icon" type="image/png" href="img/logo.png" />
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Icon Font Stylesheet -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- Libraries Stylesheet -->
+  <link href="lib/animate/animate.min.css" rel="stylesheet" />
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+  <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet" />
+
+  <!-- Customized Bootstrap Stylesheet -->
+  <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Template Stylesheet -->
+  <link href="css/style.css" rel="stylesheet" />
+
+  <!-- ✅ CONTACT UI (Contact Us -> Map) only -->
+  <style>
+    :root{
+      --mp-accent: #2e8b57; /* website green feel */
+      --mp-accent-2: #22c55e;
+      --mp-border: #e9eef5;
+      --mp-text: #0f172a;
+      --mp-muted:#64748b;
+      --mp-radius: 14px;
+
+      --mp-shadow: 0 16px 34px rgba(2, 6, 23, .10);
+      --mp-shadow-soft: 0 10px 22px rgba(2, 6, 23, .08);
+    }
+
+    /* ✅ background behind contact section (not plain white) */
+    .mp-contact-bg{
+      position: relative;
+      padding: 26px 0 18px;
+      background:
+        radial-gradient(900px 380px at 12% 0%, rgba(34,197,94,.14), transparent 60%),
+        radial-gradient(900px 380px at 88% 20%, rgba(46,139,87,.10), transparent 62%),
+        linear-gradient(180deg, #ffffff 0%, #f7fbf9 100%);
+    }
+
+    .mp-contact-title{
+      font-family:"Jost",sans-serif;
+      font-weight:900;
+      letter-spacing:.03em;
+      color:var(--mp-text);
+      margin:0;
+    }
+    .mp-contact-sub{
+      color:var(--mp-muted);
+      margin:6px 0 0;
+      font-size:13px;
+      line-height:1.6;
+      max-width: 560px;
+    }
+
+    .mp-panel{
+      background:#fff;
+      border:1px solid var(--mp-border);
+      border-radius: var(--mp-radius);
+      box-shadow: var(--mp-shadow);
+      overflow:hidden;
+    }
+    .mp-panel-header{
+      padding:12px 14px;
+      border-bottom:1px solid var(--mp-border);
+      font-weight:900;
+      font-size:12px;
+      letter-spacing:.08em;
+      color:#0b1220;
+      text-transform:uppercase;
+      background:#fff;
+    }
+    .mp-panel-body{ padding:14px; }
+
+    /* ✅ equal height columns */
+    .mp-equal-row{ align-items: stretch; }
+    .mp-left-col, .mp-right-col{ display:flex; }
+    .mp-left-col .mp-panel, .mp-right-col .mp-right-stack{ width:100%; }
+
+    .mp-right-stack{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      height:100%;
+    }
+    .mp-right-stack .mp-panel{ flex:1; box-shadow: var(--mp-shadow-soft); }
+
+    /* Fields */
+    .mp-form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .mp-field label{
+      display:block;
+      font-size:11px;
+      font-weight:900;
+      color:#0b1220;
+      margin:0 0 6px;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+    }
+    .mp-input,.mp-select,.mp-textarea{
+      width:100%;
+      border:1px solid var(--mp-border);
+      background:#fff;
+      border-radius:10px;
+      padding:10px 11px;
+      font-size:13px;
+      outline:none;
+      box-shadow: 0 8px 16px rgba(2,6,23,.05);
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .mp-textarea{ min-height:110px; resize:vertical; }
+
+    .mp-input:focus,.mp-select:focus,.mp-textarea:focus{
+      border-color: rgba(46,139,87,.45);
+      box-shadow: 0 0 0 4px rgba(46,139,87,.14), 0 10px 22px rgba(2,6,23,.08);
+    }
+
+    /* Alerts */
+    .mp-alert{
+      border-radius:12px;
+      padding:12px 12px;
+      margin:0 0 12px;
+      border:1px solid var(--mp-border);
+      font-size:13px;
+      box-shadow: var(--mp-shadow-soft);
+    }
+    .mp-alert-success{ background:#eaf7ef; color:#176b3a; border-color:#cdeed8; }
+    .mp-alert-error{ background:#fdecea; color:#8a2a2a; border-color:#f5c2c7; }
+
+    /* Info grid */
+    .mp-info-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    .mp-info-item{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:10px;
+      border-radius:12px;
+      background:#fbfcfe;
+      border: 1px solid var(--mp-border);
+    }
+    .mp-icon{
+      width:34px; height:34px;
+      border-radius:10px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(46,139,87,.12);
+      color: var(--mp-accent);
+      flex:0 0 auto;
+      margin-top:1px;
+    }
+    .mp-info-label{
+      font-size:10px;
+      font-weight:900;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:#0b1220;
+      margin:0;
+    }
+    .mp-info-text{
+      margin:4px 0 0;
+      color:var(--mp-muted);
+      font-size:12px;
+      line-height:1.35;
+      word-break: break-word;
+    }
+    .mp-info-text a{ color: var(--mp-muted); text-decoration:none; }
+    .mp-info-text a:hover{ text-decoration:underline; }
+
+    /* ✅ services badges (green bg + white text) */
+    .mp-badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:12px;
+      padding-top:12px;
+      border-top:1px solid var(--mp-border);
+    }
+    .mp-badge{
+      font-size:11px;
+      font-weight:900;
+      padding:7px 12px;
+      border-radius:999px;
+      border:1px solid rgba(46,139,87,.22);
+      background: linear-gradient(135deg, var(--mp-accent) 0%, var(--mp-accent-2) 100%);
+      color:#fff;
+      box-shadow: 0 10px 18px rgba(2,6,23,.08);
+    }
+
+    /* ✅ Business card fill (not empty) */
+    .mp-hours-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:10px;
+    }
+    .mp-hours-item{
+      padding:10px;
+      border-radius:12px;
+      background:#fbfcfe;
+      border: 1px solid var(--mp-border);
+    }
+    .mp-hours-item h6{
+      margin:0;
+      font-size:10px;
+      font-weight:900;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:#0b1220;
+    }
+    .mp-hours-item p{
+      margin:6px 0 0;
+      color:var(--mp-muted);
+      font-size:12px;
+    }
+    .mp-hours-note{
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px dashed rgba(46,139,87,.28);
+      background: rgba(46,139,87,.06);
+      color:#14532d;
+      font-size:12px;
+      line-height:1.45;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .mp-hours-note i{ margin-top:2px; color: var(--mp-accent); }
+
+    /* Button gradient */
+    .mp-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      width:100%;
+      border:0;
+      color:#fff;
+      border-radius:10px;
+      padding:12px 14px;
+      font-weight:900;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:12px;
+      background: linear-gradient(135deg, var(--mp-accent) 0%, var(--mp-accent-2) 100%);
+      box-shadow: 0 16px 26px rgba(2,6,23,.16);
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+      position: relative;
+      overflow:hidden;
+    }
+    .mp-btn::after{
+      content:"";
+      position:absolute;
+      top:-40%;
+      left:-30%;
+      width:60%;
+      height:180%;
+      background: rgba(255,255,255,.22);
+      transform: rotate(22deg);
+      filter: blur(2px);
+      transition: left .45s ease;
+    }
+    .mp-btn:hover{ filter: brightness(.98); transform: translateY(-1px); }
+    .mp-btn:hover::after{ left: 80%; }
+    .mp-btn:active{ transform: translateY(0); }
+
+    .mp-divider{
+      border-top:1px solid var(--mp-border);
+      margin:14px 0 0;
+      padding-top:14px;
+    }
+
+    /* ✅ Map simple like screenshot */
+    .mp-map{
+      margin-top:14px;
+      border-radius: var(--mp-radius);
+      overflow:hidden;
+      border:1px solid var(--mp-border);
+      box-shadow: var(--mp-shadow);
+      background:#fff;
+    }
+    .mp-map iframe{
+      width:100%;
+      height:260px;
+      border:0;
+      display:block;
+    }
+
+    @media (max-width: 991.98px){
+      .mp-form-grid,.mp-info-grid{ grid-template-columns:1fr; }
+      .mp-hours-grid{ grid-template-columns:1fr; }
+      .mp-map iframe{ height:320px; }
+      .mp-left-col, .mp-right-col{ display:block; }
+      .mp-right-stack{ height:auto; }
+      .mp-right-stack .mp-panel{ flex:unset; }
+    }
+  </style>
+</head>
+
+<body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="https://api.whatsapp.com/send?phone=+61422552002&text=Hello" target="_blank"
+   class="position-fixed bottom-0 start-0 m-4 rounded-circle bg-success d-flex align-items-center justify-content-center shadow"
+   style="width:60px;height:60px; z-index:1050; font-size:32px; color:#fff;">
+
+  <i class="fab fa-whatsapp"></i>
+
+</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ✅ Auto Loop Bubble (TOP of icon) -->
+<div
+  id="mpChatBubble"
+  style="
+    position:fixed;
+    right:22px;
+    bottom:92px;
+    z-index:99998;
+    width:min(340px, calc(100vw - 44px));
+    background:#ffffff;
+    border:1px solid rgba(15,23,42,.12);
+    border-radius:12px;
+    padding:14px 38px 14px 14px;
+    box-shadow:0 18px 38px rgba(2,6,23,.18);
+    font-size:14px;
+    line-height:1.4;
+    color:#0f172a;
+    transition:opacity .4s ease, transform .4s ease;
+  "
+>
+  <!-- Close -->
+  <span
+    onclick="mpHideBubble()"
+    style="
+      position:absolute;
+      top:6px;
+      right:8px;
+      width:26px;
+      height:26px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      font-size:18px;
+      color:#334155;
+      border-radius:50%;
+      line-height:1;
+    "
+  >&times;</span>
+
+  <span id="mpChatBubbleText">
+    Hey! Need help? Ask me anything!
+  </span>
+</div>
+
+<!-- Arrow -->
+<div
+  id="mpChatArrow"
+  style="
+    position:fixed;
+    right:44px;
+    bottom:80px;
+    width:14px;
+    height:14px;
+    background:#ffffff;
+    border-right:1px solid rgba(15,23,42,.12);
+    border-bottom:1px solid rgba(15,23,42,.12);
+    transform: rotate(45deg);
+    z-index:99998;
+  "
+></div>
+
+<script>
+  // 🔁 Messages loop
+  const mpMessages = [
+   "👋 Hey! Need help? Ask me anything!",
+    "👏 We’re online — chat with us now",
+    "💬 Need a quick quote? I can help",
+    "✨ Have questions? Let’s talk"
+  ];
+
+  let mpIndex = 0;
+  const bubble = document.getElementById("mpChatBubble");
+  const textEl = document.getElementById("mpChatBubbleText");
+  const arrow = document.getElementById("mpChatArrow");
+
+  function rotateBubbleText() {
+    bubble.style.opacity = "0";
+    bubble.style.transform = "translateY(6px)";
+
+    setTimeout(() => {
+      mpIndex = (mpIndex + 1) % mpMessages.length;
+      textEl.innerText = mpMessages[mpIndex];
+      bubble.style.opacity = "1";
+      bubble.style.transform = "translateY(0)";
+    }, 400);
+  }
+
+  // start looping
+  const mpBubbleTimer = setInterval(rotateBubbleText, 3500);
+
+  // close bubble
+  function mpHideBubble(){
+    bubble.style.display = "none";
+    arrow.style.display = "none";
+    clearInterval(mpBubbleTimer);
+  }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<button id="mpChatBtn" aria-label="Open chat" type="button" style="
+  position:fixed; right:22px; bottom:22px; z-index:99999;
+  width:60px; height:60px; border-radius:999px;
+  border:none; cursor:pointer; background:#16a34a;
+  box-shadow:0 14px 30px rgba(0,0,0,.25);
+  display:flex; align-items:center; justify-content:center;
+">
+
+
+
+
+
+
+
+<span style="
+  width:44px;
+  height:44px;
+  background:#16a34a;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);
+">
+  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none">
+    <!-- chat bubble -->
+    <path d="M20 4H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3.7L12 21l4.3-4H20a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z"
+          fill="#fff"/>
+    <!-- sparkle/star (bottom-right) -->
+    <path d="M18.6 13.2l.55 1.55 1.55.55-1.55.55-.55 1.55-.55-1.55-1.55-.55 1.55-.55.55-1.55Z"
+          fill="#16a34a"/>
+  </svg>
+</span>
+
+
+
+
+
+
+
+
+
+
+</button>
+
+<div id="mpChatBox" style="
+  position:fixed; right:22px; bottom:92px; z-index:99999;
+  width:370px; height:560px; border-radius:20px; overflow:hidden;
+  background:#fff; box-shadow:0 22px 55px rgba(0,0,0,.35);
+  display:none; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  border:1px solid rgba(0,0,0,.08);
+">
+  <!-- Header -->
+  <div style="
+    padding:14px 14px;
+    background:linear-gradient(135deg,#16a34a,#22c55e);
+    color:#fff; display:flex; align-items:center; justify-content:space-between;
+  ">
+    <div style="display:flex;gap:10px;align-items:center;">
+      <div style="
+        width:36px;height:36px;border-radius:12px;
+        background:rgba(255,255,255,.18);
+        display:flex;align-items:center;justify-content:center;
+        font-size:18px;
+      ">🏡</div>
+      <div>
+        <div style="font-weight:800; font-size:14px; line-height:1;">Modern Property</div>
+        <div style="font-size:12px; opacity:.9; margin-top:2px;">AI Assistant • Australia</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button id="mpChatMin" title="Minimize" type="button" style="
+        border:none;background:rgba(255,255,255,.18);color:#fff;
+        width:34px;height:34px;border-radius:12px;cursor:pointer;font-size:16px;
+      ">–</button>
+      <button id="mpChatClose" title="Close" type="button" style="
+        border:none;background:rgba(255,255,255,.18);color:#fff;
+        width:34px;height:34px;border-radius:12px;cursor:pointer;font-size:18px;
+      ">×</button>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div id="mpChatMsgs" style="
+    height: 100%;
+    overflow:auto; padding:14px;
+    background:linear-gradient(180deg,#f6f7f9,#ffffff);
+  ">
+    <div style="
+      max-width:86%; background:#fff; border-radius:16px; padding:12px 12px;
+      box-shadow:0 8px 18px rgba(0,0,0,.08); margin-bottom:10px;
+    ">
+      <div style="font-weight:800; font-size:13px; margin-bottom:6px; color:#111;">Bot</div>
+      Hi! 👋 Ask me anything about cleaning, gardening, bookings, or service areas.
+    </div>
+  </div>
+
+  <!-- Quick Buttons -->
+  <div id="mpQuickWrap" style="
+    padding:10px 12px; display:flex; flex-wrap:wrap; gap:10px;
+    background:#fff; border-top:1px solid #eee;
+  ">
+    <button class="mpQ" type="button">How much do your services cost?</button>
+    <button class="mpQ" type="button">How can I make a booking?</button>
+    <button class="mpQ" type="button">Do you provide services in my area?</button>
+    <button class="mpQ" type="button">Can I get a discount?</button>
+  </div>
+
+  <!-- Input -->
+  <div id="mpInputWrap" style="
+    display:flex; gap:10px; padding:12px; background:#fff;
+    border-top:1px solid #eee;
+  ">
+    <input id="mpChatInput" placeholder="Message..." style="
+      flex:1; border:1px solid #ddd; border-radius:999px;
+      padding:11px 14px; outline:none; font-size:14px;
+    "/>
+    <button id="mpChatSend" type="button" style="
+      border:none; background:#16a34a; color:#fff;
+      border-radius:999px; padding:11px 16px;
+      cursor:pointer; font-weight:800;
+    ">
+
+
+
+
+
+
+
+
+
+
+
+ <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+       style="display:block;">
+    <path d="M22 2L11 13" />
+    <path d="M22 2L15 22l-4-9-9-4 20-7z" />
+  </svg>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</button>
+  </div>
+</div>
+
+<style>
+  .mpQ{
+    border:1px solid #e5e7eb;
+    background:#fff;
+    border-radius:999px;
+    padding:8px 12px;
+    cursor:pointer;
+    font-size:13px;
+    transition: all .15s ease;
+  }
+  .mpQ:hover{ background:#f3f4f6; transform: translateY(-1px); }
+
+  /* ✅ Mobile: not stuck on top, full usable height */
+  @media (max-width: 480px){
+    #mpChatBox{
+      width: calc(100vw - 28px) !important;
+      right: 14px !important;
+      bottom: 86px !important;
+      height: calc(100vh - 140px) !important; /* prevents top cut */
+      max-height: 680px !important;
+      border-radius: 18px !important;
+    }
+    #mpChatBtn{
+      right: 14px !important;
+      bottom: 14px !important;
+    }
+  }
+</style>
+
+<script>
+  (function(){
+    const btn = document.getElementById("mpChatBtn");
+    const box = document.getElementById("mpChatBox");
+    const closeBtn = document.getElementById("mpChatClose");
+    const minBtn = document.getElementById("mpChatMin");
+    const msgs = document.getElementById("mpChatMsgs");
+    const input = document.getElementById("mpChatInput");
+    const send = document.getElementById("mpChatSend");
+    const quickWrap = document.getElementById("mpQuickWrap");
+    const inputWrap = document.getElementById("mpInputWrap");
+
+    // ✅ Fix layout: messages height adjusts automatically (no blank / no sticking)
+    function resizeChat(){
+      const totalH = box.getBoundingClientRect().height;
+      const headerH = box.firstElementChild.getBoundingClientRect().height; // header
+      const quickH = quickWrap.getBoundingClientRect().height;
+      const inputH = inputWrap.getBoundingClientRect().height;
+      const newH = Math.max(140, totalH - headerH - quickH - inputH);
+      msgs.style.height = newH + "px";
+    }
+
+    function addMsg(text, who="bot"){
+      const wrap = document.createElement("div");
+      wrap.style.maxWidth = "86%";
+      wrap.style.marginBottom = "10px";
+      wrap.style.padding = "12px 12px";
+      wrap.style.borderRadius = "16px";
+      wrap.style.boxShadow = "0 8px 18px rgba(0,0,0,.08)";
+      wrap.style.background = who === "user" ? "#16a34a" : "#fff";
+      wrap.style.color = who === "user" ? "#fff" : "#111";
+      wrap.style.marginLeft = who === "user" ? "auto" : "0";
+      wrap.innerHTML = `<div style="font-weight:800;font-size:13px;margin-bottom:6px;">${who === "user" ? "You" : "Bot"}</div>${text}`;
+      msgs.appendChild(wrap);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    async function askAI(message){
+      const r = await fetch("/api/chat", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ message })
+      });
+      const data = await r.json();
+      return data.reply || "Sorry, no response.";
+    }
+
+    async function botReply(userText){
+      const typing = document.createElement("div");
+      typing.style.maxWidth = "86%";
+      typing.style.marginBottom = "10px";
+      typing.style.padding = "12px 12px";
+      typing.style.borderRadius = "16px";
+      typing.style.background = "#fff";
+      typing.style.boxShadow = "0 8px 18px rgba(0,0,0,.08)";
+      typing.innerHTML = `<div style="font-weight:800;font-size:13px;margin-bottom:6px;">Bot</div>Typing...`;
+      msgs.appendChild(typing);
+      msgs.scrollTop = msgs.scrollHeight;
+
+      try{
+        const reply = await askAI(userText);
+        typing.remove();
+        addMsg(reply, "bot");
+      }catch(e){
+        typing.remove();
+        addMsg("Sorry, AI is not available right now. Please try again.", "bot");
+      }
+    }
+
+    function toggleChat(){
+      const open = box.style.display !== "block";
+      box.style.display = open ? "block" : "none";
+      if(open){
+        setTimeout(()=>{ resizeChat(); input.focus(); }, 80);
+      }
+    }
+
+    btn.addEventListener("click", toggleChat);
+    closeBtn.addEventListener("click", ()=> box.style.display="none");
+    minBtn.addEventListener("click", ()=> box.style.display="none");
+
+    // Quick buttons
+    document.querySelectorAll(".mpQ").forEach(b=>{
+      b.addEventListener("click", async ()=>{
+        const q = b.textContent.trim();
+        addMsg(q, "user");
+        await botReply(q);
+      });
+    });
+
+    async function sendMsg(){
+      const t = (input.value || "").trim();
+      if(!t) return;
+      addMsg(t, "user");
+      input.value = "";
+      await botReply(t);
+    }
+
+    // ✅ Prevent form submit / reload issues
+    send.addEventListener("click", (e)=>{ e.preventDefault(); sendMsg(); });
+    input.addEventListener("keydown", (e)=>{
+      if(e.key === "Enter"){ e.preventDefault(); sendMsg(); }
+    });
+
+    // Resize on window changes while open
+    window.addEventListener("resize", ()=>{
+      if(box.style.display === "block") resizeChat();
+    });
+
+    document.addEventListener("keydown", (e)=>{ if(e.key==="Escape") box.style.display="none"; });
+  })();
+</script>
+
+<!-- ===== End Modern Property AI Chat Widget ===== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Spinner Start -->
+  <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem"></div>
+  </div>
+  <!-- Spinner End -->
+
+
+
+
+
+
+
+
+    <!-- Topbar Start -->
+    <div class="container-fluid bg-dark text-light px-0 py-2">
+        <div class="row gx-0 d-none d-lg-flex">
+            <div class="col-lg-7 px-5 text-start">
+                <div class="h-100 d-inline-flex align-items-center me-4">
+                    <span class="fa fa-phone-alt me-2"></span>
+                     <span>
+  <a href="tel:+61422552002"
+     style="color:#ffffff;text-decoration:none;font-weight:500;">
+    +61 422 552 002
+  </a>
+</span>
+                </div>
+
+            </div>
+            <div class="col-lg-5 px-5 text-end">
+                <div class="h-100 d-inline-flex align-items-center mx-n2">
+
+<div class="h-100 d-inline-flex align-items-center">
+         <span class="bi bi-envelope-fill me-2"></span>
+          <span> modern.properties15@gmail.com </span>
+
+</div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Navbar Start -->
+
+
+
+<!-- ================= NAVBAR START (MOBILE SCROLL + DROPDOWN FIXED) ================= -->
+<nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
+
+  <!-- LOGO -->
+  <a href="/" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+    <img
+      src="/images/logo2.png"
+      alt="Modern Property Logo"
+      style="
+        height:100px;
+        width:auto;
+        max-width:160px;
+        object-fit:contain;
+        display:block;
+      "
+    >
+  </a>
+
+  <!-- TOGGLER -->
+  <button type="button"
+          class="navbar-toggler me-4"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarCollapse">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <!-- MENU -->
+  <div class="collapse navbar-collapse" id="navbarCollapse">
+
+    <div class="navbar-nav ms-auto p-4 p-lg-0">
+
+      <a href="/" class="nav-item nav-link">Home</a>
+      <a href="/about" class="nav-item nav-link">About</a>
+
+      <!-- SERVICES -->
+      <div class="nav-item dropdown mp-services-dd" style="position:relative;">
+
+        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+          Services
+        </a>
+
+        <div class="dropdown-menu mp-dd-menu"
+             style="
+               margin-top:12px;
+               padding:14px;
+               border-radius:18px;
+               background:linear-gradient(160deg,#0f172a,#020617);
+               box-shadow:0 22px 50px rgba(0,0,0,.45);
+               border:1px solid rgba(255,255,255,.08);
+               width:min(92vw,320px);
+               max-height:70vh;
+               overflow:auto;
+             ">
+
+          <a href="/services/one-off-cleaning" class="dropdown-item mp-dd-item">
+            One Off Cleaning Services
+          </a>
+
+          <a href="/services/regular-cleaning" class="dropdown-item mp-dd-item">
+            Regular Cleaning Services
+          </a>
+
+          <a href="/services/end-off-lease-cleaning" class="dropdown-item mp-dd-item">
+            End of Lease Cleaning Services
+          </a>
+
+          <a href="/services/aged-care-cleaning" class="dropdown-item mp-dd-item">
+            Aged Care Cleaning Services
+          </a>
+
+          <a href="/services/commercial-cleaning-services" class="dropdown-item mp-dd-item">
+            Commercial Cleaning Services
+          </a>
+
+          <a href="/services/additional-services" class="dropdown-item mp-dd-item">
+            Additional Cleaning Services
+          </a>
+
+        </div>
+      </div>
+
+      <a href="/our-teams" class="nav-item nav-link">Our Team</a>
+      <a href="/pricing" class="nav-item nav-link">Pricing</a>
+      <a href="/faqs" class="nav-item nav-link">FAQ's</a>
+
+      <!-- BOOK NOW -->
+      <a href="/contact"
+         class="btn btn-primary py-4 px-lg-4 rounded-0 mp-booknow">
+        Book Now <i class="fa fa-arrow-right ms-3"></i>
+      </a>
+
+    </div>
+  </div>
+
+
+  <!-- ================= MOBILE FIX CSS ================= -->
+  <style>
+
+    /* Dropdown item styling (same look, cleaner) */
+    .mp-dd-item{
+      background:transparent;
+      color:#e5e7eb !important;
+      font-family:'Inter','Poppins',system-ui,sans-serif;
+      font-size:15px;
+      font-weight:500;
+      padding:12px 8px;
+      border:none;
+      border-radius:10px;
+      transition:all .25s ease;
+      line-height:1.3;
+    }
+
+    .mp-dd-item:hover{
+      color:#22c55e !important;
+      padding-left:14px;
+      background:transparent;
+    }
+
+
+    /* ============ MOBILE FIXES ============ */
+    @media (max-width: 991px){
+
+      /* Body scroll unlock */
+      body{
+        overflow:auto !important;
+      }
+
+      /* Navbar menu scroll enable */
+      #navbarCollapse{
+        max-height: calc(100vh - 110px) !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 100px !important;
+      }
+
+      /* Stack menu properly */
+      #navbarCollapse .navbar-nav{
+        width:100%;
+      }
+
+      /* Dropdown normal flow (no overlay) */
+      .mp-services-dd .dropdown-menu{
+        position: static !important;
+        float: none !important;
+        width:100% !important;
+        max-width:100% !important;
+        max-height:none !important;
+        overflow:visible !important;
+        margin-top:10px !important;
+        box-sizing:border-box;
+      }
+
+      /* Book Now always visible */
+      .mp-booknow{
+        width: calc(100% - 32px) !important;
+        margin: 14px 16px 20px !important;
+        display:block !important;
+        text-align:center !important;
+      }
+
+    }
+
+  </style>
+
+</nav>
+  <!-- Navbar End -->
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Responsive Hero Banner -->
+<div class="hero-wrap">
+  <img src="img/b6.jpg" alt="Garden Service Banner" class="hero-img">
+</div>
+
+<style>
+  .hero-wrap{
+    width: 100%;
+    overflow: hidden;
+    background: #000; /* fallback */
+  }
+
+  .hero-img{
+    width: 100%;
+    height: 70vh;
+    display: block;
+    object-fit: cover;        /* ✅ desktop full width */
+    object-position: center;
+  }
+
+  /* LARGE DESKTOP */
+  @media (min-width: 1200px){
+    .hero-img{
+      height: 80vh;           /* better visual balance */
+    }
+  }
+
+  /* MOBILE & TABLET */
+  @media (max-width: 768px){
+    .hero-img{
+      height: auto;
+      max-height: 60vh;
+      object-fit: contain;    /* ✅ mobile pe poori image */
+      background: #000;
+    }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+  class="wow fadeInUp"
+  data-wow-delay="0.1s"
+  style="
+    width: 100%;
+    margin: 40px 0;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #ecfdf5 0%, #f7fffb 100%);
+    position: relative;
+    box-shadow:
+      inset 0 0 0 1px rgba(46, 139, 87, 0.15),
+      0 18px 40px rgba(2, 6, 23, 0.08);
+  "
+>
+  <!-- soft green glow -->
+  <div
+    style="
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(900px 180px at 15% 0%, rgba(46,139,87,.20), transparent 60%),
+        radial-gradient(900px 180px at 85% 100%, rgba(34,197,94,.20), transparent 60%);
+      pointer-events:none;
+    "
+  ></div>
+
+  <!-- Inner content (controlled width) -->
+  <div
+    class=" mx-auto"
+    style="
+      position: relative;
+      max-width: 1100px;
+      padding: 0 10px;
+    "
+  >
+    <!-- Heading -->
+    <p
+      class="fw-bold mb-3"
+      style="
+         text-align:center;
+        color:#2e8b57;
+        font-size: clamp(22px, 3vw, 34px);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      "
+    >
+      Now Accepting New Bookings
+    </p>
+
+    <!-- Paragraph -->
+
+
+
+
+
+<p
+  style="
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+    line-height: 1.8;
+    color: #334155;
+    font-weight: 500;
+    font-size: clamp(12px, 1.5vw, 16xpx);
+    text-align: left;
+   
+  "
+>
+
+
+
+Secure your booking today with Modern Properties.
+Check availability by entering your address in Step 2 or call +61 422 552 002 for direct booking and assistance with selecting the most suitable service and time.
+</p>
+
+
+
+
+
+
+
+
+  </div>
+</div>
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  <!-- ✅ CONTACT SECTION -->
+  <section class="mp-contact-bg fadeInUp">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+            <h2 class="mp-contact-title" style="color:#22c55e;">Book Now </h2>
+            <p class="mp-contact-sub mb-3">
+              If you have any questions, please feel free to get in touch with us via phone, text, email, the form
+              below or even on social media.
+            </p>
+          
+
+
+
+
+
+
+
+
+
+        </div>
+
+        <div class="row g-4 mp-equal-row">
+          <!-- Left: Form -->
+          <div class="col-12 col-lg-7 mp-left-col">
+            <div class="mp-panel">
+              <div class="mp-panel-header">GET IN TOUCH</div>
+              <div class="mp-panel-body">
+
+                <!-- ✅ SUCCESS / ERROR MESSAGE (KEEP BACKEND SAME) -->
+                <% if (success) { %>
+                <div class="mp-alert mp-alert-success">
+                  ✅ Your request has been submitted successfully.
+                  <% if (requestId) { %>
+                  <br /><b>Request ID:</b> <%= requestId %>
+                  <% } %>
+                </div>
+                <% } %>
+
+                <% if (errors && errors.length) { %>
+                <div class="mp-alert mp-alert-error">
+                  <% errors.forEach(e => { %>
+                  <div>• <%= e.msg %></div>
+                  <% }) %>
+                </div>
+                <% } %>
+                <!-- ✅ END MESSAGE BLOCK -->
+
+                <!-- ✅ FORM (backend unchanged) -->
+                <form action="/contact" method="POST" style="margin:0;">
+
+                  <!-- ✅ FIX 1: First + Last (same row) -->
+                  <div class="mp-form-grid">
+                    <div class="mp-field">
+                      <label>First Name</label>
+                      <input type="text" name="firstName" required class="mp-input" placeholder="Enter your first name*" />
+                    </div>
+                    <div class="mp-field">
+                      <label>Last Name</label>
+                      <input type="text" name="lastName" required class="mp-input" placeholder="Enter your last name*" />
+                    </div>
+                  </div>
+
+                  <!-- ✅ FIX 2: Phone + Email (same row) -->
+                  <div class="mp-form-grid mt-3">
+                    <div class="mp-field">
+                      <label>Phone Number</label>
+                      <input type="tel" name="phone" required class="mp-input" placeholder="Enter your phone number*" />
+                    </div>
+                    <div class="mp-field">
+                      <label>Email</label>
+                      <input type="email" name="email" required class="mp-input" placeholder="Enter your email*" />
+                    </div>
+                  </div>
+
+                  <!-- Message -->
+                  <div class="mp-field mt-3">
+                    <label>Your Message</label>
+                    <textarea class="mp-textarea" name="serviceDetails" placeholder="Write your message..."></textarea>
+                  </div>
+
+                  <div class="mp-divider">
+                    <div class="mp-form-grid">
+                      <div class="mp-field">
+                        <label>Street Address</label>
+                        <input type="text" name="streetAddress" required class="mp-input" placeholder="Enter your street address*" />
+                      </div>
+                      <div class="mp-field">
+                        <label>City</label>
+                        <input type="text" name="city" required class="mp-input" placeholder="City*" />
+                      </div>
+                    </div>
+
+                    <div class="mp-form-grid mt-3" style="grid-template-columns: 1fr 1fr 1fr;">
+                      <div class="mp-field">
+                        <label>State</label>
+                        <select required name="state" class="mp-select">
+                          <option value="">Select State</option>
+                          <option value="VIC">Victoria (VIC)</option>
+                          <option value="NSW">New South Wales (NSW)</option>
+                          <option value="QLD">Queensland (QLD)</option>
+                          <option value="SA">South Australia (SA)</option>
+                          <option value="WA">Western Australia (WA)</option>
+                          <option value="TAS">Tasmania (TAS)</option>
+                          <option value="ACT">Australian Capital Territory (ACT)</option>
+                          <option value="NT">Northern Territory (NT)</option>
+                        </select>
+                      </div>
+                      <div class="mp-field">
+                        <label>ZIP Code</label>
+                        <input type="text" name="zipCode" required class="mp-input" placeholder="ZIP*" />
+                      </div>
+                      <div class="mp-field d-none d-lg-block">
+                        <label style="opacity:0;">Spacer</label>
+                        <input class="mp-input" style="opacity:0; pointer-events:none;" />
+                      </div>
+                    </div>
+
+                    <div class="mt-3">
+                      <p class="mb-2" style="font-weight:900; letter-spacing:.08em; text-transform:uppercase; font-size:11px; color:#0b1220;">
+                        What type of cleaning?
+                      </p>
+
+                      <label style="display:block; margin-bottom:6px; color:var(--mp-muted); font-size:13px;">
+                        <input type="radio" name="cleaningType" required class="me-2" />
+                        Basic Maintenance
+                      </label>
+                      <label style="display:block; color:var(--mp-muted); font-size:13px;">
+                        <input type="radio" name="cleaningType" class="me-2" />
+                        Deep Clean / Seasonal
+                      </label>
+
+                      <p class="mt-3 mb-2" style="font-weight:900; letter-spacing:.08em; text-transform:uppercase; font-size:11px; color:#0b1220;">
+                        Preferred arrival time
+                      </p>
+
+                      <div class="row g-2">
+                        <div class="col-12 col-sm-6">
+                          <label style="display:block; color:var(--mp-muted); font-size:13px;">
+                            <input type="radio" name="arrivalTime" checked class="me-2" />
+                            Any time
+                          </label>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                          <label style="display:block; color:var(--mp-muted); font-size:13px;">
+                            <input type="radio" name="arrivalTime" class="me-2" />
+                            Morning
+                          </label>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                          <label style="display:block; color:var(--mp-muted); font-size:13px;">
+                            <input type="radio" name="arrivalTime" class="me-2" />
+                            Afternoon
+                          </label>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                          <label style="display:block; color:var(--mp-muted); font-size:13px;">
+                            <input type="radio" name="arrivalTime" class="me-2" />
+                            Evening
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="mp-btn mt-3">
+                    SEND MESSAGE <i class="fas fa-paper-plane"></i>
+                  </button>
+
+
+
+
+
+
+<p style="margin-top:12px;font-size:14px;color:#475569;text-align:center;line-height:1.5;">
+🔒 Your details are kept private & secure
+</p>
+
+
+
+
+
+
+
+
+
+                </form>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Cards -->
+          <div class="col-12 col-lg-5 mp-right-col">
+            <div class="mp-right-stack">
+
+              <div class="mp-panel">
+                <div class="mp-panel-header">CONTACT INFORMATION</div>
+                <div class="mp-panel-body">
+                  <div class="mp-info-grid">
+                    <div class="mp-info-item">
+                      <span class="mp-icon"><i class="fas fa-phone-alt"></i></span>
+                      <div>
+                        <p class="mp-info-label">Phone</p>
+                        <p class="mp-info-text">+61 422 552 002</p>
+                      </div>
+                    </div>
+
+                    <div class="mp-info-item">
+                      <span class="mp-icon"><i class="fas fa-map-marker-alt"></i></span>
+                      <div>
+                        <p class="mp-info-label">Address</p>
+                        <p class="mp-info-text">57 Coorie Cres, Rosanna 3084</p>
+                      </div>
+                    </div>
+
+                    <div class="mp-info-item">
+                      <span class="mp-icon"><i class="fas fa-envelope"></i></span>
+                      <div>
+                        <p class="mp-info-label">Email</p>
+                        <p class="mp-info-text">modern.properties15@gmail.com</p>
+                      </div>
+                    </div>
+
+                    <div class="mp-info-item">
+                      <span class="mp-icon"><i class="fab fa-instagram"></i></span>
+                      <div>
+                        <p class="mp-info-label">Social</p>
+                        <p class="mp-info-text">
+                          <a href="https://www.instagram.com/modern.properties15/" target="_blank" rel="noopener">
+                            instagram.com/modern.properties15
+                          </a>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mp-badges">
+                    <span class="mp-badge">Garden Cleaning</span>
+                    <span class="mp-badge">Property Cleaning</span>
+                    <span class="mp-badge">Maintenance</span>
+                  </div>
+
+                  <p style="margin:12px 0 0; font-size:12px; color:var(--mp-muted); line-height:1.5;">
+                    Quick support for <b>move-in / move-out</b>, <b>deep cleaning</b>, and regular <b>garden maintenance</b>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mp-panel">
+                <div class="mp-panel-header">BUSINESS HOURS</div>
+                <div class="mp-panel-body">
+                  <div class="mp-hours-grid">
+                    <div class="mp-hours-item">
+                      <h6>Monday - Friday</h6>
+                      <p>9:00 am - 8:00 pm</p>
+                    </div>
+                    <div class="mp-hours-item">
+                      <h6>Saturday</h6>
+                      <p>9:00 am - 6:00 pm</p>
+                    </div>
+                    <div class="mp-hours-item">
+                      <h6>Sunday</h6>
+                      <p>9:00 am - 5:00 pm</p>
+                    </div>
+                  </div>
+
+                  <div class="mp-hours-note">
+                    <i class="fas fa-bolt"></i>
+                    <div>
+                      <b>Fast Response:</b> We usually reply within 1–2 hours during business hours.  
+                      For urgent requests, call us directly.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Map like screenshot -->
+          <div class="col-12">
+            <div class="mp-map">
+              <iframe
+                src="https://www.google.com/maps?q=57+Coorie+Cres,+Rosanna+VIC+3084,+Australia&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ✅ END CONTACT SECTION -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer
+  class="container-fluid text-light footer mt-5 py-5 wow fadeIn"
+  data-wow-delay="0.1s"
+
+
+
+
+style="
+  width:100%;
+  background-color:#0b2a1a;
+
+  background-image:
+    linear-gradient(rgba(0,0,0,0.22), rgba(0,0,0,0.22)),
+    url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%230b2a1a%22/%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%220.07%22%3E%3Cpolygon points=%22150,25 155,40 170,40 158,50 163,65 150,55 137,65 142,50 130,40 145,40%22/%3E%3Cpolygon points=%2260,110 64,120 76,120 66,128 70,140 60,132 50,140 54,128 44,120 56,120%22/%3E%3Cpolygon points=%22240,110 244,120 256,120 246,128 250,140 240,132 230,140 234,128 224,120 236,120%22/%3E%3Cpolygon points=%22100,220 104,230 116,230 106,238 110,250 100,242 90,250 94,238 84,230 96,230%22/%3E%3Cpolygon points=%22200,220 204,230 216,230 206,238 210,250 200,242 190,250 194,238 184,230 196,230%22/%3E%3C/g%3E%3C/svg%3E');
+
+  background-repeat: repeat;
+  background-size: 250px;
+"
+
+
+
+
+
+
+
+>
+  <div class="container py-5">
+    <div class="row g-5">
+
+      <!-- Our Office -->
+      <div class="col-lg-3 col-md-6">
+        <h4 class="text-white mb-4">Our Office</h4>
+
+        <p class="mb-2 d-flex align-items-start">
+          <i class="fa fa-map-marker-alt me-3 mt-1"></i>
+          <span>57 Coorie Cres,<br>Rosanna 3084</span>
+        </p>
+
+        <p class="mb-2 d-flex align-items-center">
+          <i class="fa fa-phone-alt me-3"></i>
+          <span>+61 422 552 002</span>
+        </p>
+
+        <p class="mb-2 d-flex align-items-center">
+          <i class="fa fa-envelope me-3"></i>
+          <span>modern.properties15@gmail.com</span>
+        </p>
+
+        <div class="d-flex pt-2">
+          <a
+            class="btn btn-square btn-outline-light rounded-circle me-2"
+            href="https://www.instagram.com/modern.properties15/"
+            target="_blank"
+            aria-label="Instagram"
+            style="display:flex; align-items:center; justify-content:center;"
+          >
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="col-lg-3 col-md-6">
+        <h4 class="text-white mb-4">Services</h4>
+        <a class="btn btn-link text-light" href="/services/one-off-cleaning">One Off Cleaning Services</a>
+        <a class="btn btn-link text-light" href="/services/regular-cleaning">Regular Cleaning Services</a>
+        <a class="btn btn-link text-light" href="/services/end-off-lease-cleaning">End Off Lease cleaning Services</a>
+        <a class="btn btn-link text-light" href="/services/aged-care-cleaning">Aged Care Cleaning Services</a>
+        <a class="btn btn-link text-light" href="/services/commercial-cleaning-services">Commercial Cleaning Services</a>
+        <a class="btn btn-link text-light" href="/services/additional-services">Additional Services</a>
+      </div>
+
+      <!-- Our Links -->
+      <div class="col-lg-3 col-md-6">
+        <h4 class="text-white mb-4">Our Links</h4>
+        <a class="btn btn-link text-light" href="/about">About Us</a>
+        <a class="btn btn-link text-light" href="/services/one-off-cleaning">Services</a>
+        <a class="btn btn-link text-light" href="/our-teams">Our Team</a>
+        <a class="btn btn-link text-light" href="/pricing">Pricing</a>
+        <a class="btn btn-link text-light" href="/contact">Contact Us</a>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<!-- ✅ NEW: Legal Links (Footer ke niche, Copyright ke upar) -->
+<style>
+  .mp-legalbar{
+    width:100%;
+    background:#071d12; /* same family as copyright bg */
+    border-top:1px solid rgba(255,255,255,.10);
+    border-bottom:1px solid rgba(255,255,255,.10);
+  }
+  .mp-legalbar .mp-legalwrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px 16px;
+    padding:10px 12px;
+    text-align:center;
+  }
+  .mp-legalbar a{
+    color:rgba(255,255,255,.92);
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    line-height:1.2;
+    padding:6px 10px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.04);
+    transition:all .2s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .mp-legalbar a:hover{
+    color:#fff;
+    background:rgba(255,255,255,.10);
+    border-color:rgba(255,255,255,.26);
+    transform:translateY(-1px);
+  }
+  .mp-legalbar .mp-dot{
+    width:4px;height:4px;border-radius:50%;
+    background:rgba(255,255,255,.35);
+    display:inline-block;
+  }
+  @media (max-width:575.98px){
+    .mp-legalbar a{
+      font-size:13px;
+      padding:7px 10px;
+    }
+  }
+</style>
+
+<div class="mp-legalbar">
+  <div class="container">
+    <div class="mp-legalwrap">
+      <a href="/terms-and-conditions" aria-label="Terms and Conditions">
+        <i class="fa fa-file-contract"></i> Terms &amp; Conditions
+      </a>
+      <span class="mp-dot" aria-hidden="true"></span>
+      <a href="/privacy-policy" aria-label="Privacy Policy">
+        <i class="fa fa-user-shield"></i> Privacy Policy
+      </a>
+      <span class="mp-dot" aria-hidden="true"></span>
+      <a href="/disclaimer" aria-label="Disclaimer">
+        <i class="fa fa-exclamation-triangle"></i> Disclaimer
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Copyright -->
+<div class="container-fluid py-4" style="background:#071d12;">
+  <div class="container">
+    <div class="row">
+      <div class="col text-center text-light">
+        Copyright ©
+        <a href="/" class="text-decoration-underline text-light fw-semibold">
+          Modern Property
+        </a>
+        All Rights Reserved.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="lib/wow/wow.min.js"></script>
+  <script src="lib/easing/easing.min.js"></script>
+  <script src="lib/waypoints/waypoints.min.js"></script>
+  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+  <script src="lib/counterup/counterup.min.js"></script>
+  <script src="lib/parallax/parallax.min.js"></script>
+  <script src="lib/isotope/isotope.pkgd.min.js"></script>
+  <script src="lib/lightbox/js/lightbox.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

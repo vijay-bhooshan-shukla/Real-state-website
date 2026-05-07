@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Modern Property</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="" name="keywords">
+  <meta content="" name="description">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/img/logo.png">
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Icon Font Stylesheet -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Libraries Stylesheet -->
+  <link href="/lib/animate/animate.min.css" rel="stylesheet">
+  <link href="/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+  <link href="/lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+  <!-- Customized Bootstrap Stylesheet -->
+  <link href="/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Template Stylesheet -->
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+
+<body style="overflow-x:hidden;">
+
+
+
+
+
+
+
+
+
+<a href="https://api.whatsapp.com/send?phone=+61422552002&text=Hello" target="_blank" class="position-fixed bottom-0 start-0 m-4 rounded-circle bg-success d-flex align-items-center
+ justify-content-center shadow" style="width:60px;height:60px; z-index:1050; font-size:32px; color:#fff;"> <i class="fab fa-whatsapp"></i> </a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ✅ Auto Loop Bubble (TOP of icon) -->
+<div
+  id="mpChatBubble"
+  style="
+    position:fixed;
+    right:22px;
+    bottom:92px;
+    z-index:99998;
+    width:min(340px, calc(100vw - 44px));
+    background:#ffffff;
+    border:1px solid rgba(15,23,42,.12);
+    border-radius:12px;
+    padding:14px 38px 14px 14px;
+    box-shadow:0 18px 38px rgba(2,6,23,.18);
+    font-size:14px;
+    line-height:1.4;
+    color:#0f172a;
+    transition:opacity .4s ease, transform .4s ease;
+  "
+>
+  <!-- Close -->
+  <span
+    onclick="mpHideBubble()"
+    style="
+      position:absolute;
+      top:6px;
+      right:8px;
+      width:26px;
+      height:26px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      font-size:18px;
+      color:#334155;
+      border-radius:50%;
+      line-height:1;
+    "
+  >&times;</span>
+
+  <span id="mpChatBubbleText">
+    Hey! Need help? Ask me anything!
+  </span>
+</div>
+
+<!-- Arrow -->
+<div
+  id="mpChatArrow"
+  style="
+    position:fixed;
+    right:44px;
+    bottom:80px;
+    width:14px;
+    height:14px;
+    background:#ffffff;
+    border-right:1px solid rgba(15,23,42,.12);
+    border-bottom:1px solid rgba(15,23,42,.12);
+    transform: rotate(45deg);
+    z-index:99998;
+  "
+></div>
+
+<script>
+  // 🔁 Messages loop
+  const mpMessages = [
+   "👋 Hey! Need help? Ask me anything!",
+    "👏 We’re online — chat with us now",
+    "💬 Need a quick quote? I can help",
+    "✨ Have questions? Let’s talk"
+  ];
+
+  let mpIndex = 0;
+  const bubble = document.getElementById("mpChatBubble");
+  const textEl = document.getElementById("mpChatBubbleText");
+  const arrow = document.getElementById("mpChatArrow");
+
+  function rotateBubbleText() {
+    bubble.style.opacity = "0";
+    bubble.style.transform = "translateY(6px)";
+
+    setTimeout(() => {
+      mpIndex = (mpIndex + 1) % mpMessages.length;
+      textEl.innerText = mpMessages[mpIndex];
+      bubble.style.opacity = "1";
+      bubble.style.transform = "translateY(0)";
+    }, 400);
+  }
+
+  // start looping
+  const mpBubbleTimer = setInterval(rotateBubbleText, 3500);
+
+  // close bubble
+  function mpHideBubble(){
+    bubble.style.display = "none";
+    arrow.style.display = "none";
+    clearInterval(mpBubbleTimer);
+  }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<button id="mpChatBtn" aria-label="Open chat" type="button" style="
+  position:fixed; right:22px; bottom:22px; z-index:99999;
+  width:60px; height:60px; border-radius:999px;
+  border:none; cursor:pointer; background:#16a34a;
+  box-shadow:0 14px 30px rgba(0,0,0,.25);
+  display:flex; align-items:center; justify-content:center;
+">
+
+
+
+
+
+
+
+<span style="
+  width:44px;
+  height:44px;
+  background:#16a34a;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);
+">
+  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none">
+    <!-- chat bubble -->
+    <path d="M20 4H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3.7L12 21l4.3-4H20a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z"
+          fill="#fff"/>
+    <!-- sparkle/star (bottom-right) -->
+    <path d="M18.6 13.2l.55 1.55 1.55.55-1.55.55-.55 1.55-.55-1.55-1.55-.55 1.55-.55.55-1.55Z"
+          fill="#16a34a"/>
+  </svg>
+</span>
+
+
+
+
+
+
+
+
+
+
+</button>
+
+<div id="mpChatBox" style="
+  position:fixed; right:22px; bottom:92px; z-index:99999;
+  width:370px; height:560px; border-radius:20px; overflow:hidden;
+  background:#fff; box-shadow:0 22px 55px rgba(0,0,0,.35);
+  display:none; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  border:1px solid rgba(0,0,0,.08);
+">
+  <!-- Header -->
+  <div style="
+    padding:14px 14px;
+    background:linear-gradient(135deg,#16a34a,#22c55e);
+    color:#fff; display:flex; align-items:center; justify-content:space-between;
+  ">
+    <div style="display:flex;gap:10px;align-items:center;">
+      <div style="
+        width:36px;height:36px;border-radius:12px;
+        background:rgba(255,255,255,.18);
+        display:flex;align-items:center;justify-content:center;
+        font-size:18px;
+      ">🏡</div>
+      <div>
+        <div style="font-weight:800; font-size:14px; line-height:1;">Modern Property</div>
+        <div style="font-size:12px; opacity:.9; margin-top:2px;">AI Assistant • Melbourne</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button id="mpChatMin" title="Minimize" type="button" style="
+        border:none;background:rgba(255,255,255,.18);color:#fff;
+        width:34px;height:34px;border-radius:12px;cursor:pointer;font-size:16px;
+      ">–</button>
+      <button id="mpChatClose" title="Close" type="button" style="
+        border:none;background:rgba(255,255,255,.18);color:#fff;
+        width:34px;height:34px;border-radius:12px;cursor:pointer;font-size:18px;
+      ">×</button>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div id="mpChatMsgs" style="
+    height: 100%;
+    overflow:auto; padding:14px;
+    background:linear-gradient(180deg,#f6f7f9,#ffffff);
+  ">
+    <div style="
+      max-width:86%; background:#fff; border-radius:16px; padding:12px 12px;
+      box-shadow:0 8px 18px rgba(0,0,0,.08); margin-bottom:10px;
+    ">
+      <div style="font-weight:800; font-size:13px; margin-bottom:6px; color:#111;">Bot</div>
+      Hi! 👋 Ask me anything about cleaning, gardening, bookings, or service areas.
+    </div>
+  </div>
+
+  <!-- Quick Buttons -->
+  <div id="mpQuickWrap" style="
+    padding:10px 12px; display:flex; flex-wrap:wrap; gap:10px;
+    background:#fff; border-top:1px solid #eee;
+  ">
+    <button class="mpQ" type="button">How much do your services cost?</button>
+    <button class="mpQ" type="button">How can I make a booking?</button>
+    <button class="mpQ" type="button">Do you provide services in my area?</button>
+    <button class="mpQ" type="button">Can I get a discount?</button>
+  </div>
+
+  <!-- Input -->
+  <div id="mpInputWrap" style="
+    display:flex; gap:10px; padding:12px; background:#fff;
+    border-top:1px solid #eee;
+  ">
+    <input id="mpChatInput" placeholder="Message..." style="
+      flex:1; border:1px solid #ddd; border-radius:999px;
+      padding:11px 14px; outline:none; font-size:14px;
+    "/>
+    <button id="mpChatSend" type="button" style="
+      border:none; background:#16a34a; color:#fff;
+      border-radius:999px; padding:11px 16px;
+      cursor:pointer; font-weight:800;
+    ">
+
+
+
+
+
+
+
+
+
+
+
+ <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+       style="display:block;">
+    <path d="M22 2L11 13" />
+    <path d="M22 2L15 22l-4-9-9-4 20-7z" />
+  </svg>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</button>
+  </div>
+</div>
+
+<style>
+  .mpQ{
+    border:1px solid #e5e7eb;
+    background:#fff;
+    border-radius:999px;
+    padding:8px 12px;
+    cursor:pointer;
+    font-size:13px;
+    transition: all .15s ease;
+  }
+  .mpQ:hover{ background:#f3f4f6; transform: translateY(-1px); }
+
+  /* ✅ Mobile: not stuck on top, full usable height */
+  @media (max-width: 480px){
+    #mpChatBox{
+      width: calc(100vw - 28px) !important;
+      right: 14px !important;
+      bottom: 86px !important;
+      height: calc(100vh - 140px) !important; /* prevents top cut */
+      max-height: 680px !important;
+      border-radius: 18px !important;
+    }
+    #mpChatBtn{
+      right: 14px !important;
+      bottom: 14px !important;
+    }
+  }
+</style>
+
+<script>
+  (function(){
+    const btn = document.getElementById("mpChatBtn");
+    const box = document.getElementById("mpChatBox");
+    const closeBtn = document.getElementById("mpChatClose");
+    const minBtn = document.getElementById("mpChatMin");
+    const msgs = document.getElementById("mpChatMsgs");
+    const input = document.getElementById("mpChatInput");
+    const send = document.getElementById("mpChatSend");
+    const quickWrap = document.getElementById("mpQuickWrap");
+    const inputWrap = document.getElementById("mpInputWrap");
+
+    // ✅ Fix layout: messages height adjusts automatically (no blank / no sticking)
+    function resizeChat(){
+      const totalH = box.getBoundingClientRect().height;
+      const headerH = box.firstElementChild.getBoundingClientRect().height; // header
+      const quickH = quickWrap.getBoundingClientRect().height;
+      const inputH = inputWrap.getBoundingClientRect().height;
+      const newH = Math.max(140, totalH - headerH - quickH - inputH);
+      msgs.style.height = newH + "px";
+    }
+
+    function addMsg(text, who="bot"){
+      const wrap = document.createElement("div");
+      wrap.style.maxWidth = "86%";
+      wrap.style.marginBottom = "10px";
+      wrap.style.padding = "12px 12px";
+      wrap.style.borderRadius = "16px";
+      wrap.style.boxShadow = "0 8px 18px rgba(0,0,0,.08)";
+      wrap.style.background = who === "user" ? "#16a34a" : "#fff";
+      wrap.style.color = who === "user" ? "#fff" : "#111";
+      wrap.style.marginLeft = who === "user" ? "auto" : "0";
+      wrap.innerHTML = `<div style="font-weight:800;font-size:13px;margin-bottom:6px;">${who === "user" ? "You" : "Bot"}</div>${text}`;
+      msgs.appendChild(wrap);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    async function askAI(message){
+      const r = await fetch("/api/chat", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ message })
+      });
+      const data = await r.json();
+      return data.reply || "Sorry, no response.";
+    }
+
+    async function botReply(userText){
+      const typing = document.createElement("div");
+      typing.style.maxWidth = "86%";
+      typing.style.marginBottom = "10px";
+      typing.style.padding = "12px 12px";
+      typing.style.borderRadius = "16px";
+      typing.style.background = "#fff";
+      typing.style.boxShadow = "0 8px 18px rgba(0,0,0,.08)";
+      typing.innerHTML = `<div style="font-weight:800;font-size:13px;margin-bottom:6px;">Bot</div>Typing...`;
+      msgs.appendChild(typing);
+      msgs.scrollTop = msgs.scrollHeight;
+
+      try{
+        const reply = await askAI(userText);
+        typing.remove();
+        addMsg(reply, "bot");
+      }catch(e){
+        typing.remove();
+        addMsg("Sorry, AI is not available right now. Please try again.", "bot");
+      }
+    }
+
+    function toggleChat(){
+      const open = box.style.display !== "block";
+      box.style.display = open ? "block" : "none";
+      if(open){
+        setTimeout(()=>{ resizeChat(); input.focus(); }, 80);
+      }
+    }
+
+    btn.addEventListener("click", toggleChat);
+    closeBtn.addEventListener("click", ()=> box.style.display="none");
+    minBtn.addEventListener("click", ()=> box.style.display="none");
+
+    // Quick buttons
+    document.querySelectorAll(".mpQ").forEach(b=>{
+      b.addEventListener("click", async ()=>{
+        const q = b.textContent.trim();
+        addMsg(q, "user");
+        await botReply(q);
+      });
+    });
+
+    async function sendMsg(){
+      const t = (input.value || "").trim();
+      if(!t) return;
+      addMsg(t, "user");
+      input.value = "";
+      await botReply(t);
+    }
+
+    // ✅ Prevent form submit / reload issues
+    send.addEventListener("click", (e)=>{ e.preventDefault(); sendMsg(); });
+    input.addEventListener("keydown", (e)=>{
+      if(e.key === "Enter"){ e.preventDefault(); sendMsg(); }
+    });
+
+    // Resize on window changes while open
+    window.addEventListener("resize", ()=>{
+      if(box.style.display === "block") resizeChat();
+    });
+
+    document.addEventListener("keydown", (e)=>{ if(e.key==="Escape") box.style.display="none"; });
+  })();
+</script>
+
+<!-- ===== End Modern Property AI Chat Widget ===== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Spinner Start -->
+  <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner-border text-primary" role="status" style="width:3rem; height:3rem;"></div>
+  </div>
+  <!-- Spinner End -->
+
+
+
+
+
+
+
+
+    <!-- Topbar Start -->
+    <div class="container-fluid bg-dark text-light px-0 py-2">
+        <div class="row gx-0 d-none d-lg-flex">
+            <div class="col-lg-7 px-5 text-start">
+                <div class="h-100 d-inline-flex align-items-center me-4">
+                    <span class="fa fa-phone-alt me-2"></span>
+                     <span>
+  <a href="tel:+61422552002"
+     style="color:#ffffff;text-decoration:none;font-weight:500;">
+    +61 422 552 002
+  </a>
+</span>
+                </div>
+
+            </div>
+            <div class="col-lg-5 px-5 text-end">
+                <div class="h-100 d-inline-flex align-items-center mx-n2">
+
+<div class="h-100 d-inline-flex align-items-center">
+          <span class="bi bi-envelope-fill me-2"></span>     
+          <span> modern.properties15@gmail.com </span>
+
+</div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Navbar Start -->
+  <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
+    <a href="/" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+      <img
+        src="/images/logo2.png"
+        alt="Modern Property Logo"
+        style="height:100px; width:auto; max-width:160px; object-fit:contain; display:block;"
+      >
+    </a>
+
+    <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+      <div class="navbar-nav ms-auto p-4 p-lg-0">
+        <a href="/" class="nav-item nav-link">Home</a>
+        <a href="/about" class="nav-item nav-link">About</a>
+
+
+
+
+
+
+
+
+<div class="nav-item dropdown" style="position:relative;">
+
+  <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Services</a>
+
+  <div class="dropdown-menu"
+       style="
+         margin-top:12px;
+         padding:14px;
+         border-radius:18px;
+
+         background:linear-gradient(160deg,#0f172a,#020617);
+         box-shadow:0 22px 50px rgba(0,0,0,.45);
+         border:1px solid rgba(255,255,255,.08);
+
+         width:min(92vw,320px);
+         max-height:70vh;
+         overflow:auto;
+       ">
+
+    <!-- ITEM -->
+    <a href="/services/one-off-cleaning"
+       class="dropdown-item"
+       style="
+         background:transparent;
+         color:#e5e7eb;
+         font-family:'Inter','Poppins',system-ui,sans-serif;
+         font-size:15px;
+         font-weight:500;
+         padding:12px 8px;
+         margin:0;
+         border:none;
+         border-radius:10px;
+         transition:all .25s ease;
+         line-height:1.3;
+       "
+       onmouseover="this.style.color='#22c55e';this.style.paddingLeft='14px'"
+       onmouseout="this.style.color='#e5e7eb';this.style.paddingLeft='8px'">
+      One Off Cleaning Services
+    </a>
+
+    <a href="/services/regular-cleaning"
+       class="dropdown-item"
+       style="
+         background:transparent;
+         color:#e5e7eb;
+         font-family:'Inter','Poppins',system-ui,sans-serif;
+         font-size:15px;
+         font-weight:500;
+         padding:12px 8px;
+         border:none;
+         border-radius:10px;
+         transition:all .25s ease;
+       "
+       onmouseover="this.style.color='#22c55e';this.style.paddingLeft='14px'"
+       onmouseout="this.style.color='#e5e7eb';this.style.paddingLeft='8px'">
+      Regular Cleaning Services
+    </a>
+
+    <a href="/services/end-off-lease-cleaning"
+       class="dropdown-item"
+       style="
+         background:transparent;
+         color:#e5e7eb;
+         font-family:'Inter','Poppins',system-ui,sans-serif;
+         font-size:15px;
+         font-weight:500;
+         padding:12px 8px;
+         border:none;
+         border-radius:10px;
+         transition:all .25s ease;
+       "
+       onmouseover="this.style.color='#22c55e';this.style.paddingLeft='14px'"
+       onmouseout="this.style.color='#e5e7eb';this.style.paddingLeft='8px'">
+      End Of Lease Cleaning Services
+    </a>
+
+    <a href="/services/aged-care-cleaning"
+       class="dropdown-item"
+       style="
+         background:transparent;
+         color:#e5e7eb;
+         font-family:'Inter','Poppins',system-ui,sans-serif;
+         font-size:15px;
+         font-weight:500;
+         padding:12px 8px;
+         border:none;
+         border-radius:10px;
+         transition:all .25s ease;
+       "
+       onmouseover="this.style.color='#22c55e';this.style.paddingLeft='14px'"
+       onmouseout="this.style.color='#e5e7eb';this.style.paddingLeft='8px'">
+      Aged Care Cleaning Services
+    </a>
+
+    <a href="/services/commercial-cleaning-services"
+       class="dropdown-item"
+       style="
+         background:transparent;
+         color:#e5e7eb;
+         font-family:'Inter','Poppins',system-ui,sans-serif;
+         font-size:15px;
+         font-weight:500;
+         padding:12px 8px;
+         border:none;
+         border-radius:10px;
+         transition:all .25s ease;
+       "
+       onmouseover="this.style.color='#22c55e';this.style.paddingLeft='14px'"
+       onmouseout="this.style.color='#e5e7eb';this.style.paddingLeft='8px'">
+      Commercial Cleaning Services
+    </a>
+
+    <a href="/services/additional-services"
+       class="dropdown-item"
+       style="
+         background:transparent;
+         color:#e5e7eb;
+         font-family:'Inter','Poppins',system-ui,sans-serif;
+         font-size:15px;
+         font-weight:500;
+         padding:12px 8px;
+         border:none;
+         border-radius:10px;
+         transition:all .25s ease;
+       "
+       onmouseover="this.style.color='#22c55e';this.style.paddingLeft='14px'"
+       onmouseout="this.style.color='#e5e7eb';this.style.paddingLeft='8px'">
+      Additional Cleaning Services
+    </a>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+           <a href="/our-teams" class="nav-item nav-link">Our Team</a>
+
+
+        <a href="/pricing" class="nav-item nav-link">Pricing</a>
+
+   <a href="/faqs" class="nav-item nav-link">FAQ's</a>
+
+        <a href="/contact" class="btn btn-primary py-4 px-lg-4 rounded-0">Book Now<i class="fa fa-arrow-right ms-3"></i></a>
+      </div>
+    </div>
+  </nav>
+  <!-- Navbar End -->
+
+
+
+
+
+
+
+
+<!-- Responsive Hero Banner -->
+<div class="hero-wrap">
+  <img src="/img/end.jpg" alt="Garden Service Banner" class="hero-img">
+</div>
+
+<style>
+  .hero-wrap{
+    width: 100%;
+    overflow: hidden;
+    background: #000; /* fallback */
+  }
+
+  .hero-img{
+    width: 100%;
+    height: 70vh;
+    display: block;
+    object-fit: cover;        /* ✅ desktop full width */
+    object-position: center;
+  }
+
+  /* LARGE DESKTOP */
+  @media (min-width: 1200px){
+    .hero-img{
+      height: 80vh;           /* better visual balance */
+    }
+  }
+
+  /* MOBILE & TABLET */
+  @media (max-width: 768px){
+    .hero-img{
+      height: auto;
+      max-height: 60vh;
+      object-fit: contain;    /* ✅ mobile pe poori image */
+      background: #000;
+    }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ===== QUICK BOOK (DESKTOP ONLY + OVERLAP ON BANNER) ===== -->
+<div class="container-fluid d-none d-lg-block" style="position:relative; z-index:9999; margin-top:-85px;">
+  <div class="container">
+    <div class="row gx-0">
+      <div class="col-12">
+        <div
+          class="bg-white shadow d-flex align-items-center h-100 px-5"
+          style="
+            min-height: 160px;
+            border-radius: 14px;
+            padding-top: 22px;
+            padding-bottom: 22px;
+            position: relative;
+          "
+        >
+          <form id="quickBookForm" style="width:100%;">
+
+            <div class="row g-3" style="margin-bottom:14px;">
+              <div class="col-12 col-lg-3">
+                <input type="text" name="firstName" required placeholder="First name*" class="form-control"
+                  style="height:48px;border-radius:999px;background:#f1f3f5;border:1px solid rgba(0,0,0,0.06);padding-left:18px;font-weight:600;" />
+              </div>
+
+              <div class="col-12 col-lg-3">
+                <input type="text" name="lastName" required placeholder="Last name*" class="form-control"
+                  style="height:48px;border-radius:999px;background:#f1f3f5;border:1px solid rgba(0,0,0,0.06);padding-left:18px;font-weight:600;" />
+              </div>
+
+              <div class="col-12 col-lg-3">
+                <input type="email" name="email" required placeholder="Email*" class="form-control"
+                  style="height:48px;border-radius:999px;background:#f1f3f5;border:1px solid rgba(0,0,0,0.06);padding-left:18px;font-weight:600;" />
+              </div>
+
+              <div class="col-12 col-lg-3">
+                <input type="tel" name="phone" required placeholder="Phone*" class="form-control"
+                  style="height:48px;border-radius:999px;background:#f1f3f5;border:1px solid rgba(0,0,0,0.06);padding-left:18px;font-weight:600;" />
+              </div>
+            </div>
+
+            <div class="row gy-2" style="padding:0 4px;">
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="d-flex align-items-center">
+                  <div class="flex-shrink-0 btn-lg-square rounded-circle bg-light" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;">
+                    <i class="fa fa-shield-alt text-primary"></i>
+                  </div>
+                  <div class="ps-3"><span style="font-weight:800; color:#111; font-size:14px;">100% Guarantee</span></div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="d-flex align-items-center">
+                  <div class="flex-shrink-0 btn-lg-square rounded-circle bg-light" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;">
+                    <i class="fa fa-search text-primary"></i>
+                  </div>
+                  <div class="ps-3"><span style="font-weight:800; color:#111; font-size:14px;">Carefully Screened Staff</span></div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="d-flex align-items-center">
+                  <div class="flex-shrink-0 btn-lg-square rounded-circle bg-light" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;">
+                    <i class="fa fa-check text-primary"></i>
+                  </div>
+                  <div class="ps-3"><span style="font-weight:800; color:#111; font-size:14px;">Trusted & Verified Team</span></div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="d-flex align-items-center">
+                  <div class="flex-shrink-0 btn-lg-square rounded-circle bg-light" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;">
+                    <i class="fa fa-heart text-primary"></i>
+                  </div>
+                  <div class="ps-3"><span style="font-weight:800; color:#111; font-size:14px;">Clean Services</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="qbStatus" style="margin-top:10px;font-weight:900;font-size:12px;min-height:16px;color:#0f172a;"></div>
+
+            <!-- BIG CTA -->
+            <button type="submit" id="qbBtn" class="btn btn-success"
+              style="
+                position:absolute;
+                left:50%;
+                bottom:-26px;
+                transform:translateX(-50%);
+                border-radius:999px;
+                padding:16px 50px;
+                font-weight:900;
+                box-shadow:0 18px 30px rgba(0,0,0,0.25);
+                white-space:nowrap;
+                font-size:18px;
+                letter-spacing:0.2px;
+              ">
+              Book My Clean
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- extra spacing so next section doesn't stick -->
+<div class="d-none d-lg-block" style="height:55px;"></div>
+
+<script>
+(function(){
+  const form = document.getElementById("quickBookForm");
+  const btn  = document.getElementById("qbBtn");
+  const st   = document.getElementById("qbStatus");
+  if(!form) return;
+
+  form.addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    btn.disabled = true;
+    st.textContent = "Sending...";
+
+    const fd = new FormData(form);
+    const firstName = (fd.get("firstName")||"").toString().trim();
+    const lastName  = (fd.get("lastName")||"").toString().trim();
+    const email     = (fd.get("email")||"").toString().trim();
+    const phone     = (fd.get("phone")||"").toString().trim();
+
+    try{
+      const res = await fetch("/api/enquiry",{
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({
+          name: (firstName + " " + lastName).trim(),
+          email,
+          phone,
+          message: "Quick booking enquiry submitted from banner overlap section."
+        })
+      });
+
+      const out = await res.json().catch(()=>({}));
+      if(!res.ok) throw new Error(out.message || "Failed");
+
+      st.textContent = "Booking received. We will contact you shortly.";
+      form.reset();
+    }catch(err){
+      st.textContent = "Not sent. Please try again.";
+    }finally{
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+<!-- ===== QUICK BOOK END ===== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- WHY CHOOSE US (Responsive) -->
+<section class="why-choose-section">
+  <div class="container">
+
+    <!-- Title + Intro -->
+    <div class="text-center why-choose-head">
+      <h2 class="why-title">Why Choose Modern Property Services?</h2>
+
+      <p class="why-sub">
+        We provide reliable, professional cleaning and outdoor maintenance services across Australia.
+        Our goal is simple: deliver quality work, clear communication and stress-free service from booking to completion.
+      </p>
+
+      <p class="why-sub">
+        Whether it’s end of lease, general property cleaning, or garden clean-ups, we bring the right tools,
+        the right people and the right process to get the job done properly-on time and to a high standard.
+      </p>
+
+      <div class="why-divider"></div>
+    </div>
+
+    <!-- ============ END OF LEASE CLEANING ============ -->
+    <div class="service-block">
+      <h3 class="service-title">End of Lease Cleaning</h3>
+      <p class="service-desc">
+        Moving out? Our end of lease cleans are designed to meet real estate inspection standards so you can hand back
+        the keys with confidence. We focus on detail, finish and presentation.
+      </p>
+
+      <div class="row g-4 mt-1">
+        <!-- Card 1 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon">
+              <!-- shield-check -->
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M5.072 1.014A1 1 0 0 1 5.5.92c.75-.21 1.758-.42 2.5-.42s1.75.21 2.5.42a1 1 0 0 1 .428.094l.004.003 1.94.97a1 1 0 0 1 .553.894v3.086c0 4.59-2.916 7.185-5.02 8.322a1 1 0 0 1-.966 0C5.366 13.232 2.45 10.636 2.45 6.046V2.96a1 1 0 0 1 .553-.894l1.94-.97.129-.068z"/>
+                <path d="M10.97 6.03a.75.75 0 0 0-1.08.022L7.477 8.7 6.383 7.6a.75.75 0 0 0-1.06 1.06l1.65 1.65a.75.75 0 0 0 1.08-.02l2.94-3.55a.75.75 0 0 0-.022-1.08z"/>
+              </svg>
+            </div>
+            <h4 class="why-card-title">Inspection-Ready Standard</h4>
+            <p class="why-card-text">
+              Detailed cleaning focused on key real estate checkpoints—kitchen, bathrooms, floors and high-touch areas.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon">
+              <!-- tag -->
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2 6.5V2.707a1 1 0 0 1 1-1h3.793a1 1 0 0 1 .707.293l6.207 6.207a1 1 0 0 1 0 1.414l-4.086 4.086a1 1 0 0 1-1.414 0L2.293 7.207A1 1 0 0 1 2 6.5z"/>
+                <path d="M5.5 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+              </svg>
+            </div>
+            <h4 class="why-card-title">Transparent Pricing</h4>
+            <p class="why-card-text">
+              Clear quotes based on property size and condition-no hidden surprises.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon">
+              <!-- chat-dots -->
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2.678 11.894a1 1 0 0 1 .287-.801 10.97 10.97 0 0 1 .713-.734A7 7 0 1 1 8 14a6.97 6.97 0 0 1-2.5-.46l-2.176.725a1 1 0 0 1-1.287-1.287l.641-1.084z"/>
+                <path d="M5 7a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+              </svg>
+            </div>
+            <h4 class="why-card-title">Easy Coordination</h4>
+            <p class="why-card-text">
+              We keep communication simple-booking, access details and job updates done smoothly.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon">
+              <!-- stars -->
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.283.95l-3.523 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+              </svg>
+            </div>
+            <h4 class="why-card-title">Reliable Quality</h4>
+            <p class="why-card-text">
+              Professional service with attention to detail-so your property looks its best at handover.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PROPERTY CLEANING ============ -->
+    <div class="service-block">
+      <h3 class="service-title">Property Cleaning</h3>
+      <p class="service-desc">
+        From regular upkeep to one-off deep cleans, we help keep your home or investment property clean, fresh and well-presented.
+        Perfect for homeowners, landlords and property managers.
+      </p>
+
+      <div class="row g-4 mt-1">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon">
+              <!-- house -->
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 2 7.5V14a1 1 0 0 0 1 1h3.5a.5.5 0 0 0 .5-.5V11a1 1 0 0 1 1-1h0a1 1 0 0 1 1 1v3.5a.5.5 0 0 0 .5.5H13a1 1 0 0 0 1-1V7.5a.5.5 0 0 0 .146-.354.5.5 0 0 0-.146-.354l-6-6z"/>
+              </svg>
+            </div>
+            <h4 class="why-card-title">Regular & One-Off Options</h4>
+            <p class="why-card-text">
+              Weekly/fortnightly cleans or a one-time deep clean-choose what fits your schedule.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon">
+              <!-- checklist -->
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h9A1.5 1.5 0 0 1 14 2.5v11A1.5 1.5 0 0 1 12.5 15h-9A1.5 1.5 0 0 1 2 13.5v-11z"/>
+                <path d="M4.5 4.5h7v1h-7v-1zm0 3h7v1h-7v-1zm0 3h7v1h-7v-1z"/>
+              </svg>
+            </div>
+            <h4 class="why-card-title">Custom Checklist</h4>
+            <p class="why-card-text">
+              We can focus on priority areas like kitchens, bathrooms, floors, windows or dusting.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon">
+              <!-- tools -->
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11A1.5 1.5 0 0 0 15 13.5V9h-1v4.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V9H1v4.5z"/>
+                <path d="M6.5 1a.5.5 0 0 0-.5.5V7H4.5a.5.5 0 0 0-.354.854l3 3a.5.5 0 0 0 .708 0l3-3A.5.5 0 0 0 10.5 7H9V1.5a.5.5 0 0 0-.5-.5h-2z"/>
+              </svg>
+            </div>
+            <h4 class="why-card-title">We Bring Equipment</h4>
+            <p class="why-card-text">
+              We arrive prepared with quality supplies or use yours if you prefer.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon">
+              <!-- clock -->
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                <path d="M8.5 4.5a.5.5 0 0 0-1 0V8a.5.5 0 0 0 .146.354l2 2a.5.5 0 0 0 .708-.708L8.5 7.793V4.5z"/>
+              </svg>
+            </div>
+            <h4 class="why-card-title">On-Time Service</h4>
+            <p class="why-card-text">
+              Punctual arrival and efficient work-ideal for busy households and rentals.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ GARDEN CLEANING ============ -->
+    <div class="service-block">
+      <h3 class="service-title">Garden Cleaning</h3>
+      <p class="service-desc">
+        Need your outdoor areas cleaned up fast? We handle garden clean-ups, green waste removal, pruning and general yard tidy-ups
+        to improve curb appeal and keep your property looking maintained.
+      </p>
+
+      <div class="row g-4 mt-1">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon">
+              <!-- leaf -->
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M11.286 1.087c-3.7.3-6.775 3.13-7.201 6.64-.218 1.8.316 3.06 1.091 3.83.02.02.04.04.06.06.81.77 2.08 1.24 3.89 1.01 3.52-.44 6.36-3.55 6.66-7.28.08-1.03-.17-2.02-.68-2.74-.51-.72-1.25-1.2-2.18-1.52-.4-.14-.83-.21-1.33-.24z"/>
+                <path d="M2.5 13.5c2.5-4 6-6 10-7-4 2-7 5-9 8-.5.8-1.5.2-1-.5z"/>
+              </svg>
+            </div>
+            <h4 class="why-card-title">Full Yard Tidy-Up</h4>
+            <p class="why-card-text">
+              Lawn edges, leaves, weeds, general cleanup-perfect before inspections or sale.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon">
+              <!-- trash -->
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M5.5 5.5A.5.5 0 0 1 6 5h4a.5.5 0 0 1 .5.5v8a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1v-8z"/>
+                <path d="M14.5 3a1 1 0 0 1-1 1H13v9.5A2.5 2.5 0 0 1 10.5 16h-5A2.5 2.5 0 0 1 3 13.5V4h-.5a1 1 0 0 1 0-2H5l1-1h4l1 1h2.5a1 1 0 0 1 1 1z"/>
+              </svg>
+            </div>
+            <h4 class="why-card-title">Green Waste Removal</h4>
+            <p class="why-card-text">
+              We collect and remove green waste so your garden looks clean and clutter-free.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon">
+              <!-- scissors -->
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3.5 3a2.5 2.5 0 1 0 1.8 4.2L7.293 9.2 5.3 11.2A2.5 2.5 0 1 0 6.5 12.5L8 11l1.5 1.5a2.5 2.5 0 1 0 1.2-1.3L8.707 9.2l1.993-2A2.5 2.5 0 1 0 12.5 3a2.49 2.49 0 0 0-1.8.8L8 6.5 5.3 3.8A2.49 2.49 0 0 0 3.5 3z"/>
+              </svg>
+            </div>
+            <h4 class="why-card-title">Pruning & Trimming</h4>
+            <p class="why-card-text">
+              Shrubs, hedges and overgrowth trimmed for a neat, maintained outdoor look.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="why-card">
+            <div class="why-icon">
+              <!-- sparkles -->
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M7.5 0l.77 2.31L10.5 3l-2.23.69L7.5 6l-.77-2.31L4.5 3l2.23-.69L7.5 0zM2 6l.6 1.8L4.5 8l-1.9.2L2 10l-.6-1.8L-.5 8l1.9-.2L2 6zm10 3l.77 2.31L15 12l-2.23.69L12 15l-.77-2.31L9 12l2.23-.69L12 9z"/>
+              </svg>
+            </div>
+            <h4 class="why-card-title">Curb Appeal Boost</h4>
+            <p class="why-card-text">
+              Ideal before inspections, open homes, or just to refresh your outdoor space quickly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* ====== WHY CHOOSE SECTION (Responsive) ====== */
+  .why-choose-section{
+    padding: clamp(40px, 5vw, 80px) 0;
+    background: #fff;
+  }
+  .why-choose-head{
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .why-title{
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-size: clamp(22px, 3vw, 34px);
+    margin-bottom: 14px;
+    color: #0f172a;
+  }
+  .why-sub{
+    margin: 0 auto 14px auto;
+    max-width: 860px;
+    line-height: 1.7;
+    font-size: clamp(14px, 1.6vw, 16px);
+    color: #334155;
+  }
+  .why-divider{
+    height: 2px;
+    width: min(360px, 70%);
+    background: #0e8f4d;
+    margin: 22px auto 0 auto;
+    border-radius: 99px;
+    opacity: .95;
+  }
+
+  /* Service blocks */
+  .service-block{
+    margin-top: clamp(26px, 4vw, 48px);
+  }
+  .service-title{
+    font-weight: 800;
+    color: #0f172a;
+    font-size: clamp(18px, 2.2vw, 24px);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .service-desc{
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    color: #475569;
+    line-height: 1.7;
+    font-size: clamp(14px, 1.6vw, 16px);
+  }
+
+  /* Cards */
+  .why-card{
+    height: 100%;
+    padding: 22px 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    background: #ffffff;
+    box-shadow: 0 10px 22px rgba(2, 6, 23, 0.06);
+    text-align: center;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .why-card:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(2, 6, 23, 0.10);
+  }
+
+  .why-icon{
+    width: 66px;
+    height: 66px;
+    border-radius: 999px;
+    margin: 0 auto 14px auto;
+    display: grid;
+    place-items: center;
+    background: rgba(14, 143, 77, 0.10);
+    border: 1px solid rgba(14, 143, 77, 0.22);
+  }
+  .why-icon svg{
+    width: 30px;
+    height: 30px;
+    fill: #0e8f4d;
+  }
+
+  .why-card-title{
+    margin: 0 0 8px 0;
+    font-weight: 800;
+    color: #0e8f4d;
+    font-size: 16px;
+  }
+  .why-card-text{
+    margin: 0;
+    color: #334155;
+    line-height: 1.65;
+    font-size: 14px;
+  }
+
+  /* Small devices spacing */
+  @media (max-width: 575.98px){
+    .why-card{ padding: 18px 14px; border-radius: 16px; }
+    .why-icon{ width: 58px; height: 58px; }
+    .why-icon svg{ width: 28px; height: 28px; }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- WHEN TO BOOK (Responsive Banner Section) -->
+<section class="when-book-section">
+  <div class="container when-book-wrap">
+
+    <h2 class="when-book-title">When To Book Our Services</h2>
+
+    <p class="when-book-text">
+      We recommend booking in advance if you need your property cleaned or your garden refreshed before an inspection,
+      open home, settlement or when moving in/out. These jobs can take longer than expected-especially when a full deep
+      clean or major yard tidy-up is required.
+    </p>
+
+    <p class="when-book-text">
+      <strong>Property Cleaning:</strong> Book 3-7 days ahead for one-off/deep cleans and earlier for end-of-lease style cleans.
+      This gives enough time for detailed work such as kitchens, bathrooms, floors and presentation finishing.
+    </p>
+
+    <p class="when-book-text mb-0">
+      <strong>Garden Cleaning:</strong> Book early if you need pruning, weeding, leaf cleanup, green waste removal or a full yard tidy-up.
+      Outdoor work is weather-dependent, so earlier bookings help secure the best time slot.
+    </p>
+
+  </div>
+</section>
+
+<style>
+  /* ===== When To Book Section ===== */
+  .when-book-section{
+    background: #0e8f4d; /* green like screenshot */
+    padding: clamp(46px, 6vw, 90px) 0;
+  }
+
+  .when-book-wrap{
+    max-width: 980px;
+    margin: 0 auto;
+    text-align: center;
+    padding-left: clamp(14px, 2vw, 20px);
+    padding-right: clamp(14px, 2vw, 20px);
+  }
+
+  .when-book-title{
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-size: clamp(22px, 3.2vw, 38px);
+    margin: 0 0 14px 0;
+    line-height: 1.2;
+  }
+
+  .when-book-text{
+    color: rgba(255,255,255,0.92);
+    font-size: clamp(13.5px, 1.6vw, 16px);
+    line-height: 1.85;
+    margin: 0 auto 14px auto;
+    max-width: 900px;
+  }
+
+  .when-book-text strong{
+    color: #ffffff;
+    font-weight: 800;
+  }
+
+  /* Mobile fine-tuning */
+  @media (max-width: 575.98px){
+    .when-book-section{
+      padding: 44px 0;
+    }
+    .when-book-text{
+      line-height: 1.9;
+    }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- END OF LEASE PRICING (Same pricing + 2 equal cards + ONLY Book Now button) -->
+<section class="eol-pricing" id="end-of-lease-pricing">
+  <div class="container">
+
+    <div class="eol-head text-center">
+      <h2 class="eol-title">End of Lease Clean Pricing</h2>
+      <p class="eol-sub">
+        Pricing varies by number of bedrooms and whether the property is <strong>Empty</strong> or <strong>Furnished</strong>.
+        For a limited time, get <strong>20% OFF</strong> on all End of Lease services.
+      </p>
+    </div>
+
+    <div class="eol-grid">
+
+      <!-- EMPTY CARD -->
+      <div class="eol-card">
+        <div class="eol-card-head">
+          <h3 class="eol-card-title">Empty Property</h3>
+          <span class="eol-pill">20% OFF Included</span>
+        </div>
+
+        <div class="eol-table-wrap">
+          <table class="eol-table">
+            <thead>
+              <tr>
+                <th>Property Cleaning</th>
+                <th>Empty</th>
+                <th>20% Off Empty</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>$428.00</td><td>$342.40</td></tr>
+              <tr><td>2</td><td>$458.00</td><td>$366.40</td></tr>
+              <tr><td>3</td><td>$528.00</td><td>$422.40</td></tr>
+              <tr><td>4</td><td>$598.00</td><td>$478.40</td></tr>
+              <tr><td>5</td><td>$698.00</td><td>$558.40</td></tr>
+              <tr><td>6</td><td>$738.00</td><td>$590.40</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FURNISHED CARD -->
+      <div class="eol-card">
+        <div class="eol-card-head">
+          <h3 class="eol-card-title">Furnished Property</h3>
+          <span class="eol-pill">20% OFF Included</span>
+        </div>
+
+        <div class="eol-table-wrap">
+          <table class="eol-table">
+            <thead>
+              <tr>
+                <th>Garden Cleaning</th>
+                <th>Furnished</th>
+                <th>20% Off Furnished</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>$518.00</td><td>$414.40</td></tr>
+              <tr><td>2</td><td>$558.00</td><td>$446.40</td></tr>
+              <tr><td>3</td><td>$638.00</td><td>$510.40</td></tr>
+              <tr><td>4</td><td>$708.00</td><td>$566.40</td></tr>
+              <tr><td>5</td><td>$828.00</td><td>$662.40</td></tr>
+              <tr><td>6</td><td>$878.00</td><td>$702.40</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ONLY ONE BUTTON -->
+    <div class="eol-actions">
+      <a href="/contact" class="eol-btn">Book Now</a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* ===== End of Lease Pricing ===== */
+  .eol-pricing{
+    padding: clamp(46px, 6vw, 90px) 0;
+    background: #fff;
+  }
+
+  .eol-head{
+    max-width: 980px;
+    margin: 0 auto 24px auto;
+    padding: 0 14px;
+  }
+  .eol-title{
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    font-size: clamp(22px, 3vw, 36px);
+    margin: 0 0 10px 0;
+    color: #0f172a;
+  }
+  .eol-sub{
+    margin: 0 auto;
+    max-width: 900px;
+    color: #334155;
+    line-height: 1.8;
+    font-size: clamp(14px, 1.7vw, 16px);
+  }
+
+  /* Two equal cards */
+  .eol-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch; /* equal height */
+  }
+  @media (max-width: 991.98px){
+    .eol-grid{ grid-template-columns: 1fr; }
+  }
+
+  .eol-card{
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 12px 26px rgba(2, 6, 23, 0.06);
+    padding: 16px;
+    display: flex;              /* for equal height internal layout */
+    flex-direction: column;
+    min-height: 100%;           /* equal height */
+  }
+
+  .eol-card-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .eol-card-title{
+    margin: 0;
+    font-weight: 900;
+    color: #0f172a;
+    font-size: 18px;
+  }
+
+  .eol-pill{
+    background: rgba(14, 143, 77, 0.12);
+    border: 1px solid rgba(14, 143, 77, 0.28);
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Table wrap fills the card so both match */
+  .eol-table-wrap{
+    flex: 1; /* makes both cards same height if content differs */
+    display: flex;
+  }
+
+  .eol-table{
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    align-self: stretch;
+  }
+
+  .eol-table thead th{
+    background: rgba(14, 143, 77, 0.14);
+    font-weight: 900;
+    color: #0f172a;
+    font-size: 13px;
+    padding: 10px 8px;
+    border: 1px solid rgba(15, 23, 42, 0.20);
+    text-align: center;
+  }
+
+  .eol-table td{
+    padding: 10px 8px;
+    border: 1px solid rgba(15, 23, 42, 0.20);
+    text-align: center;
+    font-size: 13px;
+    color: #0f172a;
+  }
+
+  /* Mobile table readability */
+  @media (max-width: 575.98px){
+    .eol-card{ padding: 14px; border-radius: 16px; }
+    .eol-table thead th,
+    .eol-table td{
+      padding: 9px 6px;
+      font-size: 12.5px;
+    }
+    .eol-card-head{
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .eol-pill{ align-self: flex-start; }
+  }
+
+  /* Only one button */
+  .eol-actions{
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 0 14px;
+  }
+  .eol-btn{
+    background: #0e8f4d;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 900;
+    border-radius: 999px;
+    padding: 12px 22px;
+    border: 2px solid #0e8f4d;
+    min-width: 200px;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .eol-btn:hover{ filter: brightness(0.96); }
+</style>
+
+
+
+
+
+
+<!-- WHAT'S INCLUDED (Green Banner - Responsive) -->
+<section class="included-banner" id="whats-included">
+  <div class="container included-wrap">
+
+    <h2 class="included-title">What’s Included in Our Services</h2>
+
+    <p class="included-text">
+      We keep our services simple and stress-free. Whether you book <strong>Property Cleaning</strong> or
+      <strong>Garden Cleaning</strong>, we follow a clear checklist and focus on quality, presentation and reliable results.
+      If you need any extras, just let us know when booking.
+    </p>
+
+    <p class="included-text">
+      <strong>Property Cleaning includes:</strong> a thorough clean of kitchens and bathrooms, dusting and wiping of surfaces,
+      vacuuming and mopping, skirting boards, mirrors and general tidy-up of living areas and bedrooms.
+      For deeper jobs, we can also include inside cabinets/drawers, oven, fridge and inside windows as add-ons.
+    </p>
+
+    <p class="included-text">
+      <strong>Garden Cleaning includes:</strong> leaf and debris cleanup, light-to-medium weeding, pruning and trimming,
+      sweeping pathways and a final tidy to improve your property’s curb appeal.
+      Green waste removal and heavy overgrowth clean-ups can be added depending on volume and access.
+    </p>
+
+    <p class="included-note">
+      <strong>Please note:</strong> heavy stains, mould treatment, full wall washing, high-pressure cleaning, or major overgrown yards
+      may require an additional quote after inspection/photos.
+    </p>
+
+    <div class="included-actions">
+      <a href="/pricing" class="included-btn included-btn-light">Pricing</a>
+      <a href="/contact" class="included-btn included-btn-light">Book Now</a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* ===== What's Included Banner ===== */
+  .included-banner{
+    background: #0e8f4d; /* green like screenshot */
+    padding: clamp(44px, 6vw, 88px) 0;
+  }
+
+  .included-wrap{
+    max-width: 980px;
+    margin: 0 auto;
+    text-align: center;
+    padding-left: clamp(14px, 2vw, 20px);
+    padding-right: clamp(14px, 2vw, 20px);
+  }
+
+  .included-title{
+    color: #ffffff;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    font-size: clamp(22px, 3.2vw, 38px);
+    margin: 0 0 14px 0;
+    line-height: 1.2;
+  }
+
+  .included-text{
+    color: rgba(255,255,255,0.93);
+    font-size: clamp(13.5px, 1.65vw, 16px);
+    line-height: 1.9;
+    margin: 0 auto 14px auto;
+    max-width: 920px;
+  }
+
+  .included-text strong{
+    color: #ffffff;
+    font-weight: 900;
+  }
+
+  .included-note{
+    color: rgba(255,255,255,0.95);
+    font-size: clamp(13px, 1.6vw, 15px);
+    line-height: 1.9;
+    margin: 10px auto 0 auto;
+    max-width: 920px;
+    font-weight: 600;
+  }
+
+  /* Buttons */
+  .included-actions{
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+  }
+
+  .included-btn{
+    text-decoration: none;
+    font-weight: 900;
+    border-radius: 999px;
+    padding: 12px 22px;
+    min-width: 210px;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent;
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .included-btn:hover{
+    transform: translateY(-1px);
+    filter: brightness(0.98);
+  }
+
+  /* White filled button like screenshot */
+  .included-btn-light{
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #ffffff;
+  }
+
+  /* Outline button */
+  .included-btn-outline{
+    background: transparent;
+    color: #ffffff;
+    border-color: rgba(255,255,255,0.95);
+  }
+
+  /* Mobile improvements */
+  @media (max-width: 575.98px){
+    .included-actions{ gap: 10px; }
+    .included-btn{ min-width: 190px; padding: 11px 18px; }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- OVERLAP CHECKLIST UI (Property + Garden) - Fully Responsive -->
+<section class="mps-checklist-section " id="included-checklist">
+  <!-- Top Green Banner (like screenshot) -->
+  <div class="mps-green-bar "></div>
+
+  <!-- Grey Background Area -->
+  <div class="mps-grey-area py-5">
+    <div class="container">
+
+      <!-- Overlapped Card -->
+      <div class="mps-checklist-card">
+
+        <!-- ===== Property Cleaning Checklist ===== -->
+        <div class="mps-checklist-block">
+          <div class="mps-block-head">
+            <h3 class="mps-block-title">Property Cleaning Checklist</h3>
+            <span class="mps-block-badge">Included</span>
+          </div>
+
+          <!-- Group: Living Areas / Bedrooms -->
+          <div class="mps-group">
+            <div class="mps-group-head">
+              <span class="mps-group-title">Living Areas / Bedrooms</span>
+              <span class="mps-col-title">Included</span>
+            </div>
+
+            <div class="mps-row"><span>Light tidy-up</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Vacuum floors & rugs</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Mop hard floors (accessible areas)</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Dust surfaces & reachable ledges</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Wipe skirting boards (accessible)</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Wipe switches, handles & door frames (light)</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Clean mirrors (where applicable)</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Empty internal bins</span><span class="mps-tick">✓</span></div>
+          </div>
+
+          <!-- Group: Bathrooms -->
+          <div class="mps-group">
+            <div class="mps-group-head">
+              <span class="mps-group-title">Bathrooms</span>
+              <span class="mps-col-title">Included</span>
+            </div>
+
+            <div class="mps-row"><span>Clean & sanitise toilet</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Scrub shower & glass (light)</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Clean sink & vanity</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Wipe taps & chrome</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Wipe benches & splash areas</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Clean mirrors</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Mop floors (accessible)</span><span class="mps-tick">✓</span></div>
+          </div>
+
+          <!-- Group: Kitchen -->
+          <div class="mps-group">
+            <div class="mps-group-head">
+              <span class="mps-group-title">Kitchen</span>
+              <span class="mps-col-title">Included</span>
+            </div>
+
+            <div class="mps-row"><span>Clean benchtops & surfaces</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Clean sink & taps</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Wipe splashback</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Wipe cupboard exteriors</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Wipe appliance exteriors</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Empty bins</span><span class="mps-tick">✓</span></div>
+          </div>
+
+          <div class="mps-note">
+            <strong>Add-ons (optional):</strong> Inside oven, inside fridge, inside cabinets/drawers, inside windows, steam carpet cleaning, wall washing.
+          </div>
+        </div>
+
+        <div class="mps-divider"></div>
+
+        <!-- ===== Garden Cleaning Checklist ===== -->
+        <div class="mps-checklist-block">
+          <div class="mps-block-head">
+            <h3 class="mps-block-title">Garden Cleaning Checklist</h3>
+            <span class="mps-block-badge">Included</span>
+          </div>
+
+          <!-- Group: General Yard -->
+          <div class="mps-group">
+            <div class="mps-group-head">
+              <span class="mps-group-title">General Yard / Outdoor Areas</span>
+              <span class="mps-col-title">Included</span>
+            </div>
+
+            <div class="mps-row"><span>Leaf & debris cleanup</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Light-to-medium weeding</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Pruning & trimming (light)</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Sweep pathways / patios (accessible)</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Remove small litter & tidy-up</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Final presentation tidy</span><span class="mps-tick">✓</span></div>
+          </div>
+
+          <!-- Group: Green Waste -->
+          <div class="mps-group">
+            <div class="mps-group-head">
+              <span class="mps-group-title">Green Waste</span>
+              <span class="mps-col-title">Included / Optional</span>
+            </div>
+
+            <div class="mps-row"><span>Bagging green waste (standard volume)</span><span class="mps-tick">✓</span></div>
+            <div class="mps-row"><span>Green waste removal / trailer load</span><span class="mps-dot">Optional</span></div>
+            <div class="mps-row"><span>Heavy overgrowth clean-up</span><span class="mps-dot">Quote</span></div>
+          </div>
+
+          <div class="mps-note">
+            <strong>Please note:</strong> Large branches, heavy overgrowth, pressure washing, or multiple trailer loads may require a separate quote.
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="mps-actions">
+          <a class="mps-btn mps-btn-outline" href="/pricing">Pricing</a>
+          <a class="mps-btn mps-btn-outline" href="/contact">Book Now</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ===== Section Backgrounds ===== */
+  .mps-green-bar{
+    height: 110px;
+    background: #0e8f4d; /* green like screenshot */
+  }
+  .mps-grey-area{
+    background: #eef2f6;
+    padding-bottom: clamp(40px, 6vw, 80px);
+  }
+
+  /* ===== Overlap Card ===== */
+  .mps-checklist-card{
+    max-width: 760px;
+    margin: -70px auto 0 auto; /* overlap */
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 18px 40px rgba(2,6,23,.12);
+    border: 1px solid rgba(15,23,42,.08);
+    padding: 18px 18px 16px 18px;
+  }
+
+  /* Head inside each block */
+  .mps-block-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .mps-block-title{
+    margin: 0;
+    font-weight: 900;
+    color: #0f172a;
+    font-size: 16px;
+  }
+  .mps-block-badge{
+    font-size: 12px;
+    font-weight: 900;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(14,143,77,.12);
+    border: 1px solid rgba(14,143,77,.28);
+    color: #0f172a;
+    white-space: nowrap;
+  }
+
+  /* Group Header Row (like table header) */
+  .mps-group{
+    margin-top: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(15,23,42,.10);
+  }
+  .mps-group-head{
+    display: grid;
+    grid-template-columns: 1fr 120px;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid rgba(15,23,42,.10);
+    font-weight: 900;
+    color: #0f172a;
+    font-size: 12px;
+  }
+  .mps-col-title{
+    text-align: right;
+    opacity: .9;
+  }
+
+  /* Rows */
+  .mps-row{
+    display: grid;
+    grid-template-columns: 1fr 120px;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(15,23,42,.08);
+    font-size: 12px;
+    color: #0f172a;
+    align-items: center;
+    background: #fff;
+  }
+  .mps-row:last-child{ border-bottom: none; }
+
+  .mps-tick{
+    text-align: right;
+    color: #0e8f4d;
+    font-weight: 900;
+    font-size: 14px;
+  }
+  .mps-dot{
+    text-align: right;
+    font-weight: 900;
+    font-size: 12px;
+    color: #334155;
+  }
+
+  .mps-note{
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #475569;
+  }
+
+  .mps-divider{
+    height: 1px;
+    background: rgba(15,23,42,.10);
+    margin: 14px 0;
+  }
+
+  /* Buttons */
+  .mps-actions{
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .mps-btn{
+    text-decoration: none;
+    font-weight: 900;
+    border-radius: 999px;
+    padding: 12px 22px;
+    min-width: 200px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent;
+  }
+  .mps-btn-light{
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(15,23,42,.14);
+  }
+  .mps-btn-outline{
+    background: #0e8f4d;
+    color: #ffffff;
+    border-color: #0e8f4d;
+  }
+  .mps-btn-outline:hover{ filter: brightness(.96); }
+
+  /* ===== Responsive tweaks ===== */
+  @media (max-width: 575.98px){
+    .mps-green-bar{ height: 95px; }
+    .mps-checklist-card{
+      margin-top: -58px;
+      padding: 14px;
+      border-radius: 10px;
+    }
+    .mps-group-head,
+    .mps-row{
+      grid-template-columns: 1fr 92px; /* smaller right column */
+      padding: 10px 10px;
+    }
+    .mps-btn{ min-width: 185px; padding: 11px 18px; }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer
+  class="container-fluid text-light footer mt-5 py-5 wow fadeIn"
+  data-wow-delay="0.1s"
+
+
+
+
+
+style="
+  width:100%;
+  background-color:#0b2a1a;
+
+  background-image:
+    linear-gradient(rgba(0,0,0,0.22), rgba(0,0,0,0.22)),
+    url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 fill=%22%230b2a1a%22/%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%220.07%22%3E%3Cpolygon points=%22150,25 155,40 170,40 158,50 163,65 150,55 137,65 142,50 130,40 145,40%22/%3E%3Cpolygon points=%2260,110 64,120 76,120 66,128 70,140 60,132 50,140 54,128 44,120 56,120%22/%3E%3Cpolygon points=%22240,110 244,120 256,120 246,128 250,140 240,132 230,140 234,128 224,120 236,120%22/%3E%3Cpolygon points=%22100,220 104,230 116,230 106,238 110,250 100,242 90,250 94,238 84,230 96,230%22/%3E%3Cpolygon points=%22200,220 204,230 216,230 206,238 210,250 200,242 190,250 194,238 184,230 196,230%22/%3E%3C/g%3E%3C/svg%3E');
+
+  background-repeat: repeat;
+  background-size: 250px;
+"
+
+
+
+
+
+
+
+
+
+>
+  <div class="container py-5">
+    <div class="row g-5">
+
+      <!-- Our Office -->
+      <div class="col-lg-3 col-md-6">
+        <h4 class="text-white mb-4">Our Office</h4>
+
+        <p class="mb-2 d-flex align-items-start">
+          <i class="fa fa-map-marker-alt me-3 mt-1"></i>
+          <span>57 Coorie Cres,<br>Rosanna 3084</span>
+        </p>
+
+        <p class="mb-2 d-flex align-items-center">
+          <i class="fa fa-phone-alt me-3"></i>
+          <span>+61 422 552 002</span>
+        </p>
+
+        <p class="mb-2 d-flex align-items-center">
+          <i class="fa fa-envelope me-3"></i>
+          <span>modern.properties15@gmail.com</span>
+        </p>
+
+        <div class="d-flex pt-2">
+          <a
+            class="btn btn-square btn-outline-light rounded-circle me-2"
+            href="https://www.instagram.com/modern.properties15/"
+            target="_blank"
+            aria-label="Instagram"
+            style="display:flex; align-items:center; justify-content:center;"
+          >
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="col-lg-3 col-md-6">
+        <h4 class="text-white mb-4">Services</h4>
+        <a class="btn btn-link text-light" href="/services/one-off-cleaning">One Off Cleaning Services</a>
+        <a class="btn btn-link text-light" href="/services/regular-cleaning">Regular Cleaning Services</a>
+        <a class="btn btn-link text-light" href="/services/end-off-lease-cleaning">End Off Lease cleaning Services</a>
+        <a class="btn btn-link text-light" href="/services/aged-care-cleaning">Aged Care Cleaning Services</a>
+        <a class="btn btn-link text-light" href="/services/commercial-cleaning-services">Commercial Cleaning Services</a>
+        <a class="btn btn-link text-light" href="/services/additional-services">Additional Services</a>
+      </div>
+
+      <!-- Our Links -->
+      <div class="col-lg-3 col-md-6">
+        <h4 class="text-white mb-4">Our Links</h4>
+        <a class="btn btn-link text-light" href="/about">About Us</a>
+        <a class="btn btn-link text-light" href="/services/one-off-cleaning">Services</a>
+        <a class="btn btn-link text-light" href="/our-teams">Our Team</a>
+        <a class="btn btn-link text-light" href="/pricing">Pricing</a>
+        <a class="btn btn-link text-light" href="/contact">Contact Us</a>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<!-- ✅ NEW: Legal Links (Footer ke niche, Copyright ke upar) -->
+<style>
+  .mp-legalbar{
+    width:100%;
+    background:#071d12; /* same family as copyright bg */
+    border-top:1px solid rgba(255,255,255,.10);
+    border-bottom:1px solid rgba(255,255,255,.10);
+  }
+  .mp-legalbar .mp-legalwrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px 16px;
+    padding:10px 12px;
+    text-align:center;
+  }
+  .mp-legalbar a{
+    color:rgba(255,255,255,.92);
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    line-height:1.2;
+    padding:6px 10px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.04);
+    transition:all .2s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .mp-legalbar a:hover{
+    color:#fff;
+    background:rgba(255,255,255,.10);
+    border-color:rgba(255,255,255,.26);
+    transform:translateY(-1px);
+  }
+  .mp-legalbar .mp-dot{
+    width:4px;height:4px;border-radius:50%;
+    background:rgba(255,255,255,.35);
+    display:inline-block;
+  }
+  @media (max-width:575.98px){
+    .mp-legalbar a{
+      font-size:13px;
+      padding:7px 10px;
+    }
+  }
+</style>
+
+<div class="mp-legalbar">
+  <div class="container">
+    <div class="mp-legalwrap">
+      <a href="/terms-and-conditions" aria-label="Terms and Conditions">
+        <i class="fa fa-file-contract"></i> Terms &amp; Conditions
+      </a>
+      <span class="mp-dot" aria-hidden="true"></span>
+      <a href="/privacy-policy" aria-label="Privacy Policy">
+        <i class="fa fa-user-shield"></i> Privacy Policy
+      </a>
+      <span class="mp-dot" aria-hidden="true"></span>
+      <a href="/disclaimer" aria-label="Disclaimer">
+        <i class="fa fa-exclamation-triangle"></i> Disclaimer
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Copyright -->
+<div class="container-fluid py-4" style="background:#071d12;">
+  <div class="container">
+    <div class="row">
+      <div class="col text-center text-light">
+        Copyright ©
+        <a href="/" class="text-decoration-underline text-light fw-semibold">
+          Modern Property
+        </a>
+        All Rights Reserved.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Back to Top -->
+  <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top">
+    <i class="bi bi-arrow-up"></i>
+  </a>
+
+  <!-- JavaScript Libraries -->
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/lib/wow/wow.min.js"></script>
+  <script src="/lib/easing/easing.min.js"></script>
+  <script src="/lib/waypoints/waypoints.min.js"></script>
+  <script src="/lib/owlcarousel/owl.carousel.min.js"></script>
+  <script src="/lib/counterup/counterup.min.js"></script>
+  <script src="/lib/parallax/parallax.min.js"></script>
+  <script src="/lib/isotope/isotope.pkgd.min.js"></script>
+  <script src="/lib/lightbox/js/lightbox.min.js"></script>
+
+  <!-- Template Javascript -->
+  <script src="/js/main.js"></script>
+</body>
+</html>
