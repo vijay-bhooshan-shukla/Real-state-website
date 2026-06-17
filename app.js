@@ -470,27 +470,6 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
 app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
-app.use(cookieParser());
-app.use(express.static(path.join(__dirname, "public")));
-
-// ✅ Ensure DB connection for all requests
-app.use(async (req, res, next) => {
-  try {
-    await dbConnect();
-    next();
-  } catch (err) {
-    console.error("DB Connection Middleware Error:", err);
-    res.status(500).send("Database connection error");
-  }
-});
-
-
-app.use("/api", enquiryRoute);
-
-
-
-
 
 
 
